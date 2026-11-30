@@ -482,6 +482,12 @@ function build(o){
   const TX1=4.0,TX2=18.6,TZ1=sz-0.3,TZ2=sz+8.4,TT=19.4, FZ=TZ2-0.5;
   for(let i=0;i<10;i++) box(17-i-0.02,sz+4.15,0.07,3.7,0.5*(i+1)-0.1,0.06,mat.led);
   for(let j=0;j<10;j++) box(8+j,sz+0.15,0.07,3.7,5+0.5*(j+1)-0.1,0.06,mat.led);
+  // solid dog-leg steps (open stair, no stair walls): flight 1 rises southwards, landing, flight 2 rises north to the roof
+  for(let i=0;i<10;i++) box(16-i,sz+4.15,1,3.7,0,0.5*(i+1),mat.stair);
+  box(4.5,sz+0.15,3.5,7.7,0,5,mat.stair);
+  for(let j=0;j<10;j++) box(8+j,sz+0.15,1,3.7,5+0.5*j,0.5,mat.stair);
+  rbox(13,7.15,sz+2.0,11.18,0.5,3.7,Math.atan2(5,10),mat.stair);
+  [[sz+3.95]].forEach(([z])=>{rbox(13,10.3,z,11.18,0.12,0.12,Math.atan2(5,10),mat.rail); for(let x=8.5;x<18;x+=1.5){box(x-0.05,z-0.05,0.1,0.1,5+0.5*(x-8),3,mat.rail);}});
   const WX1=6.6,WX2=10.2,WY1=5.8,WY2=TT-2.4;                      // tall window
   box(TX1,FZ,WX1-1.1-TX1,0.5,0,TT,mat.wall); box(WX2+1.1+2.0,FZ,TX2-(WX2+3.1),0.5,0,TT,mat.wall);
   box(WX1-1.1,FZ,WX2-WX1+2.2,0.5,0,WY1-0.6,mat.wall);
@@ -497,7 +503,7 @@ function build(o){
   box(TX1-0.9,FZ-0.2,0.9,1.4,0,TT+1.0,mat.frame);                                                         // white side fin
   box(TX1-0.9,TZ1-0.6,TX2-TX1+1.7,TZ2-TZ1+1.4,TT,1.0,mat.frame);                                          // thick white cap
   box(TX1,TZ1,0.5,TZ2-TZ1,0,TT,mat.wall); box(TX1,TZ1,TX2-TX1,0.5,WALL_H+0.6,TT-WALL_H-0.6,mat.wall);
-  box(TX2-0.5,TZ1,0.5,4.4,0,WALL_H,mat.wall); box(TX2-0.5,TZ1+8.0,0.5,TZ2-(TZ1+8.0),0,WALL_H,mat.wall); box(TX2-0.5,TZ1+4.4,0.5,3.6,7.2,WALL_H-7.2,mat.wall);
+  // ground-floor staircase wall on the north side removed – the stairs stay open (no staircase wall), as is usual here
   box(TX2-0.5,TZ1,0.5,0.6,WALL_H+0.6,TT-WALL_H-0.6,mat.wall); box(TX2-0.5,TZ1+4.0,0.5,TZ2-TZ1-4.0,WALL_H+0.6,TT-WALL_H-0.6,mat.wall);
   box(TX2-0.5,TZ1+0.6,0.5,3.4,WALL_H+0.6+7.2,TT-WALL_H-0.6-7.2,mat.wall);
   // north passage pillars: white
