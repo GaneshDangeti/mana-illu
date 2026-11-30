@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Our House Plan Option 5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap">
+<style>
+/* Layout: one paper sheet — black-ink drawing on top, simple title strip below. Deliberately paper-white in both themes. */
+:root{ --desk:#e9e7e2; --paper:#ffffff; --ink:#111111; --soft:#555555; --faint:#9a9a9a;
+  --font:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif; color-scheme:light }
+body{background:var(--desk);color:var(--ink);font-family:var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
+.sheet{max-width:900px;margin:0 auto;background:var(--paper);border:2px solid var(--ink);padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.frame{border:1px solid var(--ink)}
+.draw{overflow-x:auto;padding:8px}
+svg{display:block;width:100%;min-width:320px;height:auto}
+.tb{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-top:1px solid var(--ink)}
+.tb>div{padding:8px 10px;border-left:1px solid var(--ink);min-width:0}
+.tb>div:first-child{border-left:0}
+.k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.v{font-size:15px;font-weight:600;margin-top:2px}
+.v.big{font-size:18px;font-weight:700}
+@media (max-width:600px){.tb{grid-template-columns:1fr 1fr}.tb>div:nth-child(3){border-left:0}.tb>div:nth-child(n+3){border-top:1px solid var(--ink)}}
+/* drawing */
+.bwall{fill:var(--ink)}
+.partition{fill:var(--paper);stroke:var(--ink);stroke-width:.7}
+.win{fill:var(--paper);stroke:var(--ink);stroke-width:.7}
+.glass{stroke:var(--ink);stroke-width:.6}
+.leaf{stroke:var(--ink);stroke-width:1.3}
+.swing{fill:none;stroke:var(--ink);stroke-width:.5}
+.grill{fill:none;stroke:var(--ink);stroke-width:.7}
+.tread{stroke:var(--ink);stroke-width:.6}
+.cwall{fill:url(#hatch);stroke:var(--ink);stroke-width:1}
+.plot{fill:none;stroke:var(--ink);stroke-width:2}
+.slab{fill:none;stroke:var(--ink);stroke-width:.8;stroke-dasharray:10 4 2 4}
+.rn{fill:var(--ink);font-family:var(--font);font-weight:700;text-anchor:middle;letter-spacing:.04em}
+.rs{fill:var(--ink);font-family:var(--font);font-weight:400;text-anchor:middle}
+.dim{stroke:var(--ink);stroke-width:.8}
+.dt{fill:var(--ink);font-family:var(--font);font-size:13px;font-weight:600;text-anchor:middle}
+.note{fill:var(--soft);font-family:var(--font);font-size:9px;text-anchor:middle;letter-spacing:.06em}
+.dir{fill:var(--ink);font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.3em;text-anchor:middle}
+.land{fill:var(--soft);font-family:var(--font);text-anchor:middle}
+</style>
+
+<div class="sheet"><div class="frame">
+  <div class="draw">
+    <svg viewBox="-80 -90 790 720" role="img" aria-label="Ground floor plan of the house">
+      <defs>
+        <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="3" height="3" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="3" stroke="#111111" stroke-width="1.2"/>
+        </pattern>
+      </defs>
+
+      <!-- plot + compound wall -->
+      <rect class="plot" x="0" y="0" width="600" height="574"/>
+      <path class="cwall" fill-rule="evenodd" d="M0 0H370V574H0Z M7.5 7.5V566.5H362.5V7.5Z"/>
+      <!-- Main gate 9' -->
+      <rect x="252.5" y="565" width="90" height="11" fill="#ffffff"/>
+      <line class="leaf" x1="252.5" y1="570" x2="252.5" y2="525"/><path class="swing" d="M252.5 525 A45 45 0 0 1 297.5 570"/>
+      <line class="leaf" x1="342.5" y1="570" x2="342.5" y2="525"/><path class="swing" d="M297.5 570 A45 45 0 0 1 342.5 525"/>
+      <text class="rn" x="297.5" y="590" style="font-size:10px">GATE 9'</text>
+      <text class="note" x="352.5" y="590">2'</text>
+      <rect x="207.5" y="565" width="30" height="11" fill="#ffffff"/>
+      <line class="leaf" x1="207.5" y1="570" x2="207.5" y2="540"/><path class="swing" d="M207.5 540 A30 30 0 0 1 237.5 570"/>
+      <text class="rn" x="222.5" y="590" style="font-size:9px">GATE 3'</text>
+
+      <!-- slab -->
+      <rect class="slab" x="7.5" y="7.5" width="355" height="480.5"/>
+
+      <!-- house (option 5) -->
+        <path class="bwall" d="M37.5 37.5H150V45H37.5Z M37.5 37.5H45V65H37.5Z M37.5 95H45V153H37.5Z M37.5 183H45V193H37.5Z M37.5 188H70V193H37.5Z M95 188H150V193H95Z M145 37.5H150V153H145Z M145 183H150V193H145Z"/>
+        <path class="bwall" d="M145 37.5H163V45H145Z M183 37.5H201V45H183Z M145 37.5H150V130H145Z M145 125H201V130H145Z M196 37.5H201V65H196Z M196 90H201V130H196Z"/>
+        <path class="bwall" d="M196 37.5H302.5V45H196Z M295 37.5H302.5V138H295Z M295 178H302.5V193H295Z M196 188H302.5V193H196Z M196 37.5H201V65H196Z M196 90H201V153H196Z M196 183H201V193H196Z"/>
+        <path class="bwall" d="M307.5 37.5H357.5V42.5H307.5Z M307.5 37.5H312.5V127.5H307.5Z M352.5 37.5H357.5V127.5H352.5Z M307.5 122.5H320V127.5H307.5Z M345 122.5H357.5V127.5H345Z"/>
+        <path class="bwall" d="M37.5 193H45V223H37.5Z M37.5 243H45V278H37.5Z M98.3 188H103.3V323H98.3Z M37.5 273H103.3V278H37.5Z"/>
+        <path class="bwall" d="M37.5 318H70V323H37.5Z M95 318H103.3V323H95Z"/>
+        <path class="bwall" d="M37.5 318H45V347.5H37.5Z M37.5 377.5H45V408H37.5Z M37.5 403H208.75V408H37.5Z M248.75 403H302.5V408H248.75Z M202.5 318H207.5V408H202.5Z"/>
+        <path class="bwall" d="M250 350H255V408H250Z"/>
+        <path class="bwall" d="M295 193H302.5V215H295Z M295 260H302.5V280H295Z M295 310H302.5V408H295Z"/>
+        <rect class="partition tv" x="196.5" y="193" width="4" height="60"/><rect class="partition" x="255" y="350" width="40" height="3"/><rect class="partition" x="112" y="311.5" width="66" height="9"/><polyline class="grill" points="37.5,278 45,283 37.5,288 45,293 37.5,298 45,303 37.5,308 45,313 37.5,318"/>
+        <line class="tread" x1="80" y1="408" x2="80" y2="488"/><line class="tread" x1="90" y1="408" x2="90" y2="488"/><line class="tread" x1="100" y1="408" x2="100" y2="488"/><line class="tread" x1="110" y1="408" x2="110" y2="488"/><line class="tread" x1="120" y1="408" x2="120" y2="488"/><line class="tread" x1="130" y1="408" x2="130" y2="488"/><line class="tread" x1="140" y1="408" x2="140" y2="488"/><line class="tread" x1="150" y1="408" x2="150" y2="488"/><line class="tread" x1="160" y1="408" x2="160" y2="488"/><line class="tread" x1="170" y1="408" x2="170" y2="488"/><line class="tread" x1="180" y1="408" x2="180" y2="488"/><line class="tread" x1="202.5" y1="418" x2="255" y2="418"/><line class="tread" x1="202.5" y1="428" x2="255" y2="428"/><line class="tread" x1="202.5" y1="438" x2="255" y2="438"/><line class="tread" x1="202.5" y1="408" x2="202.5" y2="438"/><line class="tread" x1="255" y1="408" x2="255" y2="438"/><g style="color:var(--ink,#111)"><polyline points="174,467.5 70,467.5 70,428.5 174,428.5" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="4 3"/><path d="M174 424.5 L182 428.5 L174 432.5 Z" fill="currentColor"/><line x1="228.75" y1="434.5" x2="228.75" y2="412.5" stroke="currentColor" stroke-width=".8"/><path d="M225.25 416.5 L228.75 409.5 L232.25 416.5 Z" fill="currentColor"/></g>
+        <rect class="win" x="37.5" y="65" width="7.5" height="30"/><line class="glass" x1="41.25" y1="65" x2="41.25" y2="95"/><rect class="win" x="37.5" y="153" width="7.5" height="30"/><line class="glass" x1="41.25" y1="153" x2="41.25" y2="183"/><rect class="win" x="295" y="138" width="7.5" height="40"/><line class="glass" x1="298.75" y1="138" x2="298.75" y2="178"/><rect class="win" x="163" y="37.5" width="20" height="7.5"/><line class="glass" x1="163" y1="41.25" x2="183" y2="41.25"/><rect class="win" x="37.5" y="223" width="7.5" height="20"/><line class="glass" x1="41.25" y1="223" x2="41.25" y2="243"/><rect class="win" x="295" y="215" width="7.5" height="45"/><line class="glass" x1="298.75" y1="215" x2="298.75" y2="260"/><rect class="win" x="37.5" y="347.5" width="7.5" height="30"/><line class="glass" x1="41.25" y1="347.5" x2="41.25" y2="377.5"/>
+        <line class="leaf" x1="145" y1="183" x2="115" y2="183"/><path class="swing" d="M115 183 A30 30 0 0 1 145 153"/><line class="leaf" x1="201" y1="183" x2="231" y2="183"/><path class="swing" d="M231 183 A30 30 0 0 0 201 153"/><line class="leaf" x1="196" y1="65" x2="171" y2="65"/><path class="swing" d="M171 65 A25 25 0 0 0 196 90"/><line class="leaf" x1="320" y1="122.5" x2="320" y2="97.5"/><path class="swing" d="M320 97.5 A25 25 0 0 1 345 122.5"/><line class="leaf" x1="70" y1="193" x2="70" y2="218"/><path class="swing" d="M70 218 A25 25 0 0 0 95 193"/><line class="leaf" x1="70" y1="318" x2="70" y2="293"/><path class="swing" d="M70 293 A25 25 0 0 1 95 318"/><line class="leaf" x1="208.75" y1="403" x2="208.75" y2="383"/><path class="swing" d="M208.75 383 A20 20 0 0 1 228.75 403"/><line class="leaf" x1="248.75" y1="403" x2="248.75" y2="383"/><path class="swing" d="M228.75 403 A20 20 0 0 1 248.75 383"/><line class="leaf" x1="295" y1="310" x2="265" y2="310"/><path class="swing" d="M265 310 A30 30 0 0 1 295 280"/>
+        <text class="rn" x="95" y="112" text-anchor="middle" style="font-size:12px">BEDROOM 1</text><text class="rs" x="95" y="124.8" text-anchor="middle" style="font-size:9.600000000000001px">10' × 14'4"</text><text class="rn" x="174" y="100" text-anchor="middle" style="font-size:8px">BATH 1</text><text class="rs" x="174" y="109.2" text-anchor="middle" style="font-size:6.5px">4'7" × 8'</text><text class="rn" x="248" y="112" text-anchor="middle" style="font-size:12px">BEDROOM 2</text><text class="rs" x="248" y="124.8" text-anchor="middle" style="font-size:9.600000000000001px">9'5" × 14'4"</text><text class="rn" x="332.5" y="70" text-anchor="middle" style="font-size:8px">BATH 3</text><text class="rs" x="332.5" y="79.2" text-anchor="middle" style="font-size:6.5px">4' × 8'</text><text class="rn" x="173" y="165" text-anchor="middle" style="font-size:7px">LOBBY</text><text class="rn" x="72" y="240" text-anchor="middle" style="font-size:8px">TOILET</text><text class="rs" x="72" y="249.2" text-anchor="middle" style="font-size:6.5px">5'4" × 8'</text><text class="rn" x="72" y="290" text-anchor="middle" style="font-size:8px">UTILITY</text><text class="rs" x="72" y="299.2" text-anchor="middle" style="font-size:6.5px">5'4" × 4'</text><text class="rn" x="150" y="262" text-anchor="middle" style="font-size:11px">DINING</text><text class="rs" x="150" y="273.9" text-anchor="middle" style="font-size:8.8px">9'4" × 12'6"</text><text class="rn" x="248" y="262" text-anchor="middle" style="font-size:11px">LIVING</text><text class="rs" x="248" y="273.9" text-anchor="middle" style="font-size:8.8px">9'5" × 12'6"</text><text class="rn" x="125" y="364.5" text-anchor="middle" style="font-size:12px">KITCHEN</text><text class="rs" x="125" y="377.3" text-anchor="middle" style="font-size:9.600000000000001px">15'9" × 8'</text><text class="rn" x="275" y="375" text-anchor="middle" style="font-size:8px">POOJA</text><text class="rs" x="275" y="384.2" text-anchor="middle" style="font-size:6.5px">4' × 5'</text><text class="rn" x="228.75" y="350" text-anchor="middle" style="font-size:7px">ENTRY</text><text class="rn" transform="translate(57 447.5) rotate(-90)" style="font-size:9px">STAIRS</text><text class="note" x="145" y="308.5" style="font-size:6px">COUNTER</text><text class="rn" x="228.75" y="452.5" style="font-size:8px">▲ MAIN DOOR</text><text class="note" x="320" y="468">SIT-OUT (COVERED)</text><text class="note" x="320" y="480" style="font-size:10px;fill:#111">16' × 8'</text><text class="note" x="185" y="25">3 FT GAP</text><text class="note" x="22" y="400" transform="rotate(-90 22 400)">3 FT GAP</text><text class="note" x="335" y="260" transform="rotate(90 335 260)">SIDE PASSAGE 6 FT</text><line class="dim" x1="200" y1="488" x2="200" y2="566.5"/><line class="dim" x1="195" y1="493" x2="205" y2="483" style="stroke-width:1.4"/><line class="dim" x1="195" y1="571.5" x2="205" y2="561.5" style="stroke-width:1.4"/><text class="note" x="100" y="528">OPEN TO SKY</text><text class="note" x="194" y="535" style="font-size:11px;fill:#111;font-weight:600;text-anchor:end">7'10"</text><text class="note" x="28" y="303" style="font-size:6px" transform="rotate(-90 28 303)">GRILL</text>
+
+      <!-- open land -->
+      <text class="land" x="485" y="270" style="font-size:20px;font-weight:700">OPEN LAND</text>
+      <text class="land" x="485" y="292" style="font-size:13px">23' × 57'4"</text>
+      <text class="land" x="485" y="310" style="font-size:13px">about 3 cents</text>
+
+                                                                              <!-- KEYSIZES -->
+        <line x1="398" y1="330" x2="590" y2="330" stroke="#111" stroke-width=".6"/>
+        <text x="398" y="340" style="font-family:var(--font);font-size:10.5px;fill:#111;font-weight:700">KEY SIZES</text>
+        <text x="398" y="353" style="font-family:var(--font);font-size:10.5px;fill:#111;font-weight:700">House (outer walls)</text>
+        <text x="398" y="366" style="font-family:var(--font);font-size:10.5px;fill:#111;">  26'6" × 37'1"</text>
+        <text x="398" y="379" style="font-family:var(--font);font-size:10.5px;fill:#111;">  with open stairs: 45'1" deep</text>
+        <text x="398" y="392" style="font-family:var(--font);font-size:10.5px;fill:#111;font-weight:700">Built-up area</text>
+        <text x="398" y="405" style="font-family:var(--font);font-size:10.5px;fill:#111;">  ≈ 1,027 sq.ft (with walls)</text>
+        <text x="398" y="418" style="font-family:var(--font);font-size:10.5px;fill:#111;font-weight:700">Inside living area</text>
+        <text x="398" y="431" style="font-family:var(--font);font-size:10.5px;fill:#111;">  ≈ 915 sq.ft (carpet)</text>
+        <text x="398" y="444" style="font-family:var(--font);font-size:10.5px;fill:#111;font-weight:700">Roof slab</text>
+        <text x="398" y="457" style="font-family:var(--font);font-size:10.5px;fill:#111;">  35'6" × 48'1"  ≈ 1,706 sq.ft</text>
+        <text x="398" y="470" style="font-family:var(--font);font-size:10.5px;fill:#111;font-weight:700">Bath 3 gaps</text>
+        <text x="398" y="483" style="font-family:var(--font);font-size:10.5px;fill:#111;">  6" to Bedroom 2 wall</text>
+        <text x="398" y="496" style="font-family:var(--font);font-size:10.5px;fill:#111;">  6" to compound wall</text>
+        <text x="398" y="509" style="font-family:var(--font);font-size:10.5px;fill:#111;font-weight:700">Open area (east)</text>
+        <text x="398" y="522" style="font-family:var(--font);font-size:10.5px;fill:#111;">  7'10" deep</text>
+        <line class="dim" x1="302.5" y1="37.5" x2="302.5" y2="24"/><line class="dim" x1="307.5" y1="37.5" x2="307.5" y2="24"/><line class="dim" x1="357.5" y1="37.5" x2="357.5" y2="24"/><line class="dim" x1="362.5" y1="37.5" x2="362.5" y2="24"/><line class="dim" x1="296" y1="28" x2="368" y2="28"/><text class="rn" x="305" y="20" style="font-size:8px">6"</text><text class="rn" x="360" y="20" style="font-size:8px">6"</text>
+        <line class="dim" x1="7.5" y1="-15" x2="362.5" y2="-15"/>
+        <line class="dim" x1="3.5" y1="-11" x2="11.5" y2="-19" style="stroke-width:1.6"/><line class="dim" x1="7.5" y1="-21" x2="7.5" y2="5.5" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="33.5" y1="-11" x2="41.5" y2="-19" style="stroke-width:1.6"/><line class="dim" x1="37.5" y1="-21" x2="37.5" y2="35.5" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="298.5" y1="-11" x2="306.5" y2="-19" style="stroke-width:1.6"/><line class="dim" x1="302.5" y1="-21" x2="302.5" y2="35.5" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="358.5" y1="-11" x2="366.5" y2="-19" style="stroke-width:1.6"/><line class="dim" x1="362.5" y1="-21" x2="362.5" y2="5.5" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <text class="dt" x="22.5" y="-18" text-anchor="middle" style="font-size:10px">3'</text>
+        <text class="dt" x="170.0" y="-18" text-anchor="middle" style="font-size:10px">HOUSE 26'6"</text>
+        <text class="dt" x="332.5" y="-18" text-anchor="middle" style="font-size:10px">6'</text>
+        <line class="dim" x1="-15" y1="7.5" x2="-15" y2="566.5"/>
+        <line class="dim" x1="-19" y1="11.5" x2="-11" y2="3.5" style="stroke-width:1.6"/><line class="dim" x1="-23" y1="7.5" x2="5.5" y2="7.5" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="-19" y1="41.5" x2="-11" y2="33.5" style="stroke-width:1.6"/><line class="dim" x1="-23" y1="37.5" x2="35.5" y2="37.5" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="-19" y1="412" x2="-11" y2="404" style="stroke-width:1.6"/><line class="dim" x1="-23" y1="408" x2="35.5" y2="408" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="-19" y1="492" x2="-11" y2="484" style="stroke-width:1.6"/><line class="dim" x1="-23" y1="488" x2="43" y2="488" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="-19" y1="570.5" x2="-11" y2="562.5" style="stroke-width:1.6"/><line class="dim" x1="-23" y1="566.5" x2="5.5" y2="566.5" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <text class="dt" transform="translate(-18 22.5) rotate(-90)" text-anchor="middle" style="font-size:10px">3'</text>
+        <text class="dt" transform="translate(-18 222.75) rotate(-90)" text-anchor="middle" style="font-size:10px">HOUSE 37'1"</text>
+        <text class="dt" transform="translate(-18 448.0) rotate(-90)" text-anchor="middle" style="font-size:10px">STAIRS 8'</text>
+        <text class="dt" transform="translate(-18 527.25) rotate(-90)" text-anchor="middle" style="font-size:10px">7'10"</text>
+        <line class="dim" x1="7.5" y1="500" x2="362.5" y2="500" style="stroke-dasharray:6 3"/>
+        <line class="dim" x1="3.5" y1="504" x2="11.5" y2="496" style="stroke-width:1.6"/><line class="dim" x1="7.5" y1="490" x2="7.5" y2="506" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="358.5" y1="504" x2="366.5" y2="496" style="stroke-width:1.6"/><line class="dim" x1="362.5" y1="490" x2="362.5" y2="506" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <text class="dt" x="300" y="497" text-anchor="middle" style="font-size:10px">SLAB 35'6"</text>
+        <line class="dim" x1="382" y1="7.5" x2="382" y2="488" style="stroke-dasharray:6 3"/>
+        <line class="dim" x1="378" y1="11.5" x2="386" y2="3.5" style="stroke-width:1.6"/><line class="dim" x1="364.5" y1="7.5" x2="388" y2="7.5" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <line class="dim" x1="378" y1="492" x2="386" y2="484" style="stroke-width:1.6"/><line class="dim" x1="364.5" y1="488" x2="388" y2="488" style="stroke-width:.7;stroke-dasharray:4 2"/>
+        <text class="dt" transform="translate(379 247.75) rotate(-90)" text-anchor="middle" style="font-size:10px">SLAB PROJECTION 48'1"</text>
+        <!-- /KEYSIZES -->
+      <!-- outer dimensions -->
+      <line class="dim" x1="0" y1="-8" x2="0" y2="-70"/><line class="dim" x1="370" y1="-8" x2="370" y2="-40"/><line class="dim" x1="600" y1="-8" x2="600" y2="-70"/>
+      <line class="dim" x1="0" y1="-30" x2="600" y2="-30"/>
+      <line class="dim" x1="-5" y1="-25" x2="5" y2="-35" style="stroke-width:1.6"/><line class="dim" x1="365" y1="-25" x2="375" y2="-35" style="stroke-width:1.6"/><line class="dim" x1="595" y1="-25" x2="605" y2="-35" style="stroke-width:1.6"/>
+      <text class="dt" x="185" y="-36">37'</text><text class="dt" x="485" y="-36">23'</text>
+      <line class="dim" x1="0" y1="-60" x2="600" y2="-60"/>
+      <line class="dim" x1="-5" y1="-55" x2="5" y2="-65" style="stroke-width:1.6"/><line class="dim" x1="595" y1="-55" x2="605" y2="-65" style="stroke-width:1.6"/>
+      <text class="dt" x="300" y="-66">60'</text>
+      <line class="dim" x1="-8" y1="0" x2="-40" y2="0"/><line class="dim" x1="-8" y1="574" x2="-40" y2="574"/>
+      <line class="dim" x1="-30" y1="0" x2="-30" y2="574"/>
+      <line class="dim" x1="-35" y1="5" x2="-25" y2="-5" style="stroke-width:1.6"/><line class="dim" x1="-35" y1="579" x2="-25" y2="569" style="stroke-width:1.6"/>
+      <text class="dt" transform="translate(-36 287) rotate(-90)">57'4"</text>
+
+      <!-- directions -->
+      <text class="dir" x="300" y="-78">WEST</text>
+      <text class="dir" x="300" y="612">EAST</text>
+      <text class="dir" transform="translate(-58 287) rotate(-90)">SOUTH</text>
+      <text class="dir" transform="translate(622 287) rotate(90)">NORTH</text>
+      <g transform="translate(660 -55) rotate(90)">
+        <circle r="16" fill="none" stroke="#111111" stroke-width="1.2"/>
+        <path d="M0 -13 L6 9 L0 4 L-6 9 Z" fill="#111111"/>
+      </g>
+      <text class="dir" x="660" y="-24" style="letter-spacing:0;font-size:10px">N</text>
+    </svg>
+  </div>
+  <div class="tb">
+    <div><div class="k">Drawing</div><div class="v big">Ground Floor Plan · 2 BHK · Option 5</div></div>
+    <div><div class="k">Land</div><div class="v">60' × 57'4"</div></div>
+    <div><div class="k">Area</div><div class="v">7.9 cents</div></div>
+    <div><div class="k">Scale</div><div class="v">1 : 100</div></div>
+  </div>
+</div></div>
+
+<p style="text-align:center;margin:24px 0"><a href="./" style="font:600 15px system-ui,sans-serif;color:#7a5a46">← మన ఇల్లు · back to all plans</a></p>
+</body>
+</html>

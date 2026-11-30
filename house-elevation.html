@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>House Elevation 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap">
+<style>
+/* Layout: slim toolbar on top, full-width 3D canvas, one-line legend below */
+:root{ --bg:#f3f2ee; --panel:#ffffff; --ink:#1d2320; --muted:#5f6763; --edge:#d6d3cb; --accent:#b4532a; --sky:#dfe9ef;
+  --font:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141716;--panel:#1d2120;--ink:#ecefed;--muted:#a4aca8;--edge:#323836;--accent:#ef9a6c;--sky:#26313a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141716;--panel:#1d2120;--ink:#ecefed;--muted:#a4aca8;--edge:#323836;--accent:#ef9a6c;--sky:#26313a;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 24px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:20px;margin:0 8px 0 0;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button,.btn{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.btn{border:1px solid var(--edge);border-radius:8px;background:var(--panel)}
+.btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{position:relative;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--sky);height:min(72vh,680px);min-height:360px}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:3px 8px;border-radius:6px}
+.err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;border:1px solid var(--edge);margin-right:5px;vertical-align:-1px}
+.note{font-size:13px;color:var(--muted);margin:0}
+</style>
+
+<div class="wrap">
+  <div class="bar">
+    <h1>House Elevation</h1>
+    <div class="seg" role="group" aria-label="Plan option">
+      <button type="button" id="o1" aria-pressed="true">Option 1</button>
+      <button type="button" id="o2" aria-pressed="false">Option 2</button>
+      <button type="button" id="o7" aria-pressed="false">Option 7</button>
+      <button type="button" id="o8" aria-pressed="false">Option 8</button>
+    </div>
+    <button type="button" class="btn" id="roof" aria-pressed="true">Hide roof</button>
+    <button type="button" class="btn" id="labels" aria-pressed="false">Room names</button>
+    <button type="button" class="btn" id="front">Front (east)</button>
+    <button type="button" class="btn" id="side">Side (north)</button>
+    <button type="button" class="btn" id="top">Top view</button>
+    <button type="button" class="btn" id="reset">Reset view</button>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="3D model of the house"></canvas>
+    <div class="hint">Drag to turn · pinch or scroll to zoom · two fingers to move</div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#F3DDB5"></i>Bedrooms</span><span><i style="background:#CDE6EF"></i>Baths</span>
+    <span><i style="background:#F7CFB0"></i>Kitchen</span><span><i style="background:#F7E38A"></i>Pooja</span>
+    <span><i style="background:#E2EDD9"></i>Hall / Living / Dining</span><span><i style="background:#E6E1D3"></i>Utility</span><span><i style="background:#DCD6CB"></i>Stairs</span>
+    <span><i style="background:#9fc7dc"></i>Windows</span><span><i style="background:#8e8476"></i>Stone plinth</span><span><i style="background:#6e6259"></i>Slab band / coping</span><span><i style="background:#8a5a3b"></i>Doors</span>
+  </div>
+  <p class="note">Elevation study: 1'6" stone plinth band, 10 ft walls, slab with fascia band, 3 ft parapet (top wall), stair headroom on the terrace, sunshades over windows, columns under the slab projection and gate pillars. Bath 3 is kept at 8 ft with its own small roof, leaving about a 1'7" gap below the main slab. Colours are suggestions.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const DATA={"1": {"walls": [[37.5, 37.5, 112.5, 7.5], [37.5, 37.5, 7.5, 27.5], [37.5, 95.0, 7.5, 58.0], [37.5, 183.0, 7.5, 10.0], [37.5, 188.0, 12.5, 5.0], [75.0, 188.0, 75.0, 5.0], [145.0, 37.5, 5.0, 115.5], [145.0, 183.0, 5.0, 10.0], [145.0, 37.5, 18.0, 7.5], [183.0, 37.5, 18.0, 7.5], [145.0, 37.5, 5.0, 92.5], [145.0, 125.0, 56.0, 5.0], [196.0, 37.5, 5.0, 27.5], [196.0, 90.0, 5.0, 40.0], [196.0, 37.5, 106.5, 7.5], [295.0, 37.5, 7.5, 100.5], [295.0, 178.0, 7.5, 15.0], [196.0, 188.0, 106.5, 5.0], [196.0, 37.5, 5.0, 27.5], [196.0, 90.0, 5.0, 63.0], [196.0, 183.0, 5.0, 10.0], [307.5, 37.5, 50.0, 5.0], [307.5, 37.5, 5.0, 90.0], [352.5, 37.5, 5.0, 90.0], [307.5, 122.5, 12.5, 5.0], [345.0, 122.5, 12.5, 5.0], [37.5, 188.0, 7.5, 23.0], [37.5, 231.0, 7.5, 23.0], [37.5, 249.0, 112.5, 5.0], [145.0, 188.0, 5.0, 66.0], [37.5, 249.0, 112.5, 5.0], [37.5, 249.0, 7.5, 25.0], [37.5, 314.0, 7.5, 25.0], [37.5, 334.0, 112.5, 5.0], [145.0, 249.0, 5.0, 45.0], [145.0, 324.0, 5.0, 15.0], [37.5, 334.0, 7.5, 10.0], [37.5, 374.0, 7.5, 50.0], [37.5, 419.0, 87.5, 5.0], [165.0, 419.0, 35.0, 5.0], [195.0, 334.0, 5.0, 90.0], [240.0, 334.0, 5.0, 90.0], [195.0, 419.0, 50.0, 5.0], [295.0, 193.0, 7.5, 28.0], [295.0, 266.0, 7.5, 28.0], [295.0, 324.0, 7.5, 100.0], [245.0, 419.0, 5.0, 5.0], [290.0, 419.0, 12.5, 5.0]], "wins": [[37.5, 65.0, 7.5, 30.0, 0], [37.5, 153.0, 7.5, 30.0, 0], [163.0, 37.5, 20.0, 7.5, 1], [295.0, 138.0, 7.5, 40.0, 0], [37.5, 211.0, 7.5, 20.0, 1], [37.5, 274.0, 7.5, 40.0, 0], [125.0, 419.0, 40.0, 5.0, 0], [295.0, 221.0, 7.5, 45.0, 0]], "lint": [[145.0, 153.0, 7.5, 30.0], [196.0, 65.0, 7.5, 25.0], [193.5, 153.0, 7.5, 30.0], [320.0, 122.5, 25.0, 7.5], [50.0, 185.5, 25.0, 7.5], [145.0, 294.0, 7.5, 30.0], [37.5, 344.0, 7.5, 30.0], [295.0, 294.0, 7.5, 30.0], [250.0, 419.0, 20.0, 7.5], [270.0, 419.0, 20.0, 7.5]], "leaves": [[252.5, 570.0, 252.5, 525.0], [342.5, 570.0, 342.5, 525.0], [207.5, 570.0, 207.5, 540.0], [145.0, 183.0, 115.0, 183.0], [196.0, 65.0, 171.0, 65.0], [201.0, 183.0, 231.0, 183.0], [320.0, 122.5, 320.0, 97.5], [50.0, 193.0, 50.0, 218.0], [145.0, 324.0, 115.0, 324.0], [45.0, 344.0, 75.0, 344.0], [295.0, 324.0, 265.0, 324.0], [250.0, 419.0, 250.0, 399.0], [290.0, 419.0, 290.0, 399.0]], "parts": [[200.0, 335.0, 40.0, 3.0, "screen"]], "floors": [["bed", 45, 45, 100, 143], ["bed", 201, 45, 94, 143], ["bath", 150, 45, 46, 80], ["bath", 312.5, 42.5, 40, 80], ["hall", 150, 130, 46, 63], ["bath", 45, 193, 100, 56], ["bed", 45, 254, 100, 80], ["kit", 45, 339, 150, 80], ["hall", 150, 193, 145, 146], ["pooja", 200, 339, 40, 80], ["hall", 245, 339, 50, 80]], "labels": [["Bedroom 1", 95, 116], ["Bath 1", 173, 85], ["Bedroom 2", 248, 116], ["Bath 3", 332.5, 82], ["Bath 2", 95, 221], ["Bedroom 3", 95, 294], ["Hall", 230, 262], ["Kitchen", 120, 379], ["Stairs", 112, 464], ["Open land", 485, 287], ["Pooja", 220, 379], ["Sit-out", 272, 470], ["Main door", 270, 440]], "stairZ": 42.4, "slabD": 49.65}, "2": {"walls": [[37.5, 37.5, 112.5, 7.5], [37.5, 37.5, 7.5, 27.5], [37.5, 95.0, 7.5, 58.0], [37.5, 183.0, 7.5, 10.0], [37.5, 188.0, 12.5, 5.0], [75.0, 188.0, 75.0, 5.0], [145.0, 37.5, 5.0, 115.5], [145.0, 183.0, 5.0, 10.0], [145.0, 37.5, 18.0, 7.5], [183.0, 37.5, 18.0, 7.5], [145.0, 37.5, 5.0, 92.5], [145.0, 125.0, 56.0, 5.0], [196.0, 37.5, 5.0, 27.5], [196.0, 90.0, 5.0, 40.0], [196.0, 37.5, 106.5, 7.5], [295.0, 37.5, 7.5, 100.5], [295.0, 178.0, 7.5, 15.0], [196.0, 188.0, 106.5, 5.0], [196.0, 37.5, 5.0, 27.5], [196.0, 90.0, 5.0, 63.0], [196.0, 183.0, 5.0, 10.0], [307.5, 37.5, 50.0, 5.0], [307.5, 37.5, 5.0, 90.0], [352.5, 37.5, 5.0, 90.0], [307.5, 122.5, 12.5, 5.0], [345.0, 122.5, 12.5, 5.0], [37.5, 188.0, 7.5, 23.0], [37.5, 231.0, 7.5, 23.0], [37.5, 249.0, 112.5, 5.0], [145.0, 188.0, 5.0, 66.0], [37.5, 249.0, 112.5, 5.0], [37.5, 249.0, 7.5, 25.0], [37.5, 314.0, 7.5, 25.0], [37.5, 334.0, 112.5, 5.0], [145.0, 249.0, 5.0, 45.0], [145.0, 324.0, 5.0, 15.0], [37.5, 334.0, 7.5, 10.0], [37.5, 374.0, 7.5, 50.0], [37.5, 419.0, 87.5, 5.0], [165.0, 419.0, 35.0, 5.0], [195.0, 334.0, 5.0, 90.0], [240.0, 334.0, 5.0, 50.0], [195.0, 379.0, 50.0, 5.0], [295.0, 193.0, 7.5, 28.0], [295.0, 266.0, 7.5, 28.0], [295.0, 324.0, 7.5, 60.0], [245.0, 379.0, 5.0, 5.0], [290.0, 379.0, 12.5, 5.0]], "wins": [[37.5, 65.0, 7.5, 30.0, 0], [37.5, 153.0, 7.5, 30.0, 0], [163.0, 37.5, 20.0, 7.5, 1], [295.0, 138.0, 7.5, 40.0, 0], [37.5, 211.0, 7.5, 20.0, 1], [37.5, 274.0, 7.5, 40.0, 0], [125.0, 419.0, 40.0, 5.0, 0], [295.0, 221.0, 7.5, 45.0, 0]], "lint": [[145.0, 153.0, 7.5, 30.0], [196.0, 65.0, 7.5, 25.0], [193.5, 153.0, 7.5, 30.0], [320.0, 122.5, 25.0, 7.5], [50.0, 185.5, 25.0, 7.5], [145.0, 294.0, 7.5, 30.0], [37.5, 344.0, 7.5, 30.0], [295.0, 294.0, 7.5, 30.0], [250.0, 379.0, 20.0, 7.5], [270.0, 379.0, 20.0, 7.5]], "leaves": [[252.5, 570.0, 252.5, 525.0], [342.5, 570.0, 342.5, 525.0], [207.5, 570.0, 207.5, 540.0], [145.0, 183.0, 115.0, 183.0], [196.0, 65.0, 171.0, 65.0], [201.0, 183.0, 231.0, 183.0], [320.0, 122.5, 320.0, 97.5], [50.0, 193.0, 50.0, 218.0], [145.0, 324.0, 115.0, 324.0], [45.0, 344.0, 75.0, 344.0], [295.0, 324.0, 265.0, 324.0], [250.0, 379.0, 250.0, 359.0], [290.0, 379.0, 290.0, 359.0]], "parts": [[200.0, 335.0, 40.0, 3.0, "screen"]], "floors": [["bed", 45, 45, 100, 143], ["bed", 201, 45, 94, 143], ["bath", 150, 45, 46, 80], ["bath", 312.5, 42.5, 40, 80], ["hall", 150, 130, 46, 63], ["bath", 45, 193, 100, 56], ["bed", 45, 254, 100, 80], ["kit", 45, 339, 150, 80], ["hall", 150, 193, 145, 146], ["pooja", 200, 339, 40, 40], ["hall", 245, 339, 50, 40]], "labels": [["Bedroom 1", 95, 116], ["Bath 1", 173, 85], ["Bedroom 2", 248, 116], ["Bath 3", 332.5, 82], ["Bath 2", 95, 221], ["Bedroom 3", 95, 294], ["Hall", 230, 262], ["Kitchen", 120, 379], ["Stairs", 112, 464], ["Open land", 485, 287], ["Pooja", 220, 359], ["Sit-out", 272, 460], ["Main door", 270, 400]], "stairZ": 42.4, "slabD": 49.65}, "7": {"walls": [[37.5, 37.5, 112.5, 7.5], [37.5, 37.5, 7.5, 27.5], [37.5, 95.0, 7.5, 58.0], [37.5, 183.0, 7.5, 9.5], [37.5, 187.5, 32.5, 5.0], [95.0, 187.5, 55.0, 5.0], [145.0, 37.5, 5.0, 115.5], [145.0, 183.0, 5.0, 9.5], [145.0, 37.5, 18.0, 7.5], [183.0, 37.5, 18.0, 7.5], [145.0, 37.5, 5.0, 92.5], [145.0, 125.0, 56.0, 5.0], [196.0, 37.5, 5.0, 27.5], [196.0, 90.0, 5.0, 40.0], [196.0, 37.5, 106.5, 7.5], [295.0, 37.5, 7.5, 100.5], [295.0, 178.0, 7.5, 14.5], [196.0, 187.5, 106.5, 5.0], [196.0, 37.5, 5.0, 27.5], [196.0, 90.0, 5.0, 63.0], [196.0, 183.0, 5.0, 9.5], [307.5, 37.5, 50.0, 5.0], [307.5, 37.5, 5.0, 90.0], [352.5, 37.5, 5.0, 90.0], [307.5, 122.5, 12.5, 5.0], [345.0, 122.5, 12.5, 5.0], [37.5, 192.5, 7.5, 30.0], [37.5, 242.5, 7.5, 35.0], [98.3, 187.5, 5.0, 135.0], [37.5, 272.5, 65.8, 5.0], [37.5, 317.5, 32.5, 5.0], [95.0, 317.5, 8.299999999999997, 5.0], [37.5, 317.5, 7.5, 29.5], [37.5, 377.0, 7.5, 30.5], [37.5, 402.5, 163.5, 5.0], [196.0, 317.5, 5.0, 90.0], [196.0, 317.5, 16.5, 5.0], [242.5, 317.5, 10.0, 5.0], [247.5, 317.5, 5.0, 50.0], [196.0, 362.5, 58.0, 5.0], [294.0, 362.5, 8.5, 5.0], [295.0, 192.5, 7.5, 22.0], [295.0, 259.5, 7.5, 20.0], [295.0, 309.5, 7.5, 58.0]], "wins": [[37.5, 65.0, 7.5, 30.0, 0], [37.5, 153.0, 7.5, 30.0, 0], [295.0, 138.0, 7.5, 40.0, 0], [163.0, 37.5, 20.0, 7.5, 1], [37.5, 222.5, 7.5, 20.0, 1], [295.0, 214.5, 7.5, 45.0, 0], [37.5, 347.0, 7.5, 30.0, 0]], "lint": [[145.0, 153.0, 7.5, 30.0], [193.5, 153.0, 7.5, 30.0], [196.0, 65.0, 7.5, 25.0], [320.0, 122.5, 25.0, 7.5], [70.0, 185.0, 25.0, 7.5], [70.0, 317.5, 25.0, 7.5], [212.5, 317.5, 15.0, 7.5], [227.5, 317.5, 15.0, 7.5], [254.0, 362.5, 20.0, 7.5], [274.0, 362.5, 20.0, 7.5], [295.0, 279.5, 7.5, 30.0]], "leaves": [[252.5, 570.0, 252.5, 525.0], [342.5, 570.0, 342.5, 525.0], [207.5, 570.0, 207.5, 540.0], [145.0, 183.0, 115.0, 183.0], [201.0, 183.0, 231.0, 183.0], [196.0, 65.0, 171.0, 65.0], [320.0, 122.5, 320.0, 97.5], [70.0, 192.5, 70.0, 217.5], [70.0, 317.5, 70.0, 292.5], [212.5, 317.5, 212.5, 302.5], [242.5, 317.5, 242.5, 302.5], [254.0, 362.5, 254.0, 342.5], [294.0, 362.5, 294.0, 342.5], [295.0, 309.5, 265.0, 309.5]], "parts": [[196.5, 192.5, 4.0, 60.0, "tv"], [112.0, 311.0, 66.0, 9.0, "counter"]], "floors": [["bed", 45, 45, 100, 142.5], ["bed", 201, 45, 94, 142.5], ["bath", 150, 45, 46, 80], ["bath", 312.5, 42.5, 40, 80], ["hall", 150, 130, 46, 62.5], ["bath", 45, 192.5, 53.3, 80], ["util", 45, 277.5, 53.3, 40], ["hall", 103.3, 192.5, 92.7, 130], ["hall", 196, 192.5, 99, 125], ["kit", 45, 322.5, 151, 80], ["pooja", 201, 322.5, 46.5, 40], ["hall", 252.5, 317.5, 42.5, 45]], "labels": [["Bedroom 1", 95, 110], ["Bath 1", 173, 90], ["Bedroom 2", 248, 110], ["Bath 3", 332.5, 75], ["Toilet", 72, 235], ["Utility", 72, 297], ["Dining", 150, 262], ["Living", 248, 262], ["Kitchen", 120, 362], ["Stairs", 112, 447], ["Open land", 485, 287], ["Pooja", 224, 345], ["Entry", 273, 340], ["Sit-out", 320, 460], ["Main door", 277, 410]], "stairZ": 40.75, "slabD": 48.0}, "8": {"walls": [[37.5, 37.5, 112.5, 7.5], [37.5, 37.5, 7.5, 27.5], [37.5, 95.0, 7.5, 58.0], [37.5, 183.0, 7.5, 9.5], [37.5, 187.5, 32.5, 5.0], [95.0, 187.5, 55.0, 5.0], [145.0, 37.5, 5.0, 115.5], [145.0, 183.0, 5.0, 9.5], [145.0, 37.5, 18.0, 7.5], [183.0, 37.5, 18.0, 7.5], [145.0, 37.5, 5.0, 92.5], [145.0, 125.0, 56.0, 5.0], [196.0, 37.5, 5.0, 27.5], [196.0, 90.0, 5.0, 40.0], [196.0, 37.5, 106.5, 7.5], [295.0, 37.5, 7.5, 100.5], [295.0, 178.0, 7.5, 14.5], [196.0, 187.5, 106.5, 5.0], [196.0, 37.5, 5.0, 27.5], [196.0, 90.0, 5.0, 63.0], [196.0, 183.0, 5.0, 9.5], [307.5, 37.5, 50.0, 5.0], [307.5, 37.5, 5.0, 90.0], [352.5, 37.5, 5.0, 90.0], [307.5, 122.5, 12.5, 5.0], [345.0, 122.5, 12.5, 5.0], [37.5, 192.5, 7.5, 30.0], [37.5, 242.5, 7.5, 35.0], [98.3, 187.5, 5.0, 135.0], [37.5, 272.5, 65.8, 5.0], [37.5, 317.5, 32.5, 5.0], [95.0, 317.5, 8.299999999999997, 5.0], [37.5, 317.5, 7.5, 29.5], [37.5, 377.0, 7.5, 30.5], [37.5, 402.5, 215.0, 5.0], [196.0, 317.5, 5.0, 90.0], [196.0, 317.5, 16.5, 5.0], [242.5, 317.5, 10.0, 5.0], [247.5, 317.5, 5.0, 90.0], [247.5, 402.5, 6.5, 5.0], [294.0, 402.5, 8.5, 5.0], [295.0, 192.5, 7.5, 22.0], [295.0, 259.5, 7.5, 20.0], [295.0, 309.5, 7.5, 98.0]], "wins": [[37.5, 65.0, 7.5, 30.0, 0], [37.5, 153.0, 7.5, 30.0, 0], [295.0, 138.0, 7.5, 40.0, 0], [163.0, 37.5, 20.0, 7.5, 1], [37.5, 222.5, 7.5, 20.0, 1], [295.0, 214.5, 7.5, 45.0, 0], [37.5, 347.0, 7.5, 30.0, 0]], "lint": [[145.0, 153.0, 7.5, 30.0], [193.5, 153.0, 7.5, 30.0], [196.0, 65.0, 7.5, 25.0], [320.0, 122.5, 25.0, 7.5], [70.0, 185.0, 25.0, 7.5], [70.0, 317.5, 25.0, 7.5], [212.5, 317.5, 15.0, 7.5], [227.5, 317.5, 15.0, 7.5], [254.0, 402.5, 20.0, 7.5], [274.0, 402.5, 20.0, 7.5], [295.0, 279.5, 7.5, 30.0]], "leaves": [[252.5, 570.0, 252.5, 525.0], [342.5, 570.0, 342.5, 525.0], [207.5, 570.0, 207.5, 540.0], [145.0, 183.0, 115.0, 183.0], [201.0, 183.0, 231.0, 183.0], [196.0, 65.0, 171.0, 65.0], [320.0, 122.5, 320.0, 97.5], [70.0, 192.5, 70.0, 217.5], [70.0, 317.5, 70.0, 292.5], [212.5, 317.5, 212.5, 302.5], [242.5, 317.5, 242.5, 302.5], [254.0, 402.5, 254.0, 382.5], [294.0, 402.5, 294.0, 382.5], [295.0, 309.5, 265.0, 309.5]], "parts": [[196.5, 192.5, 4.0, 60.0, "tv"], [112.0, 311.0, 66.0, 9.0, "counter"]], "floors": [["bed", 45, 45, 100, 142.5], ["bed", 201, 45, 94, 142.5], ["bath", 150, 45, 46, 80], ["bath", 312.5, 42.5, 40, 80], ["hall", 150, 130, 46, 62.5], ["bath", 45, 192.5, 53.3, 80], ["util", 45, 277.5, 53.3, 40], ["hall", 103.3, 192.5, 92.7, 130], ["hall", 196, 192.5, 99, 125], ["kit", 45, 322.5, 151, 80], ["pooja", 201, 322.5, 46.5, 80], ["hall", 252.5, 317.5, 42.5, 85]], "labels": [["Bedroom 1", 95, 110], ["Bath 1", 173, 90], ["Bedroom 2", 248, 110], ["Bath 3", 332.5, 75], ["Toilet", 72, 235], ["Utility", 72, 297], ["Dining", 150, 262], ["Living", 248, 262], ["Kitchen", 120, 362], ["Stairs", 112, 447], ["Open land", 485, 287], ["Pooja", 224, 365], ["Entry", 273, 360], ["Sit-out", 320, 470], ["Main door", 277, 450]], "stairZ": 40.75, "slabD": 48.0}};
+(function(){
+const stage=document.getElementById('stage'), canvas=document.getElementById('c');
+if(!window.THREE||!THREE.OrbitControls){stage.insertAdjacentHTML('beforeend','<div class="err">The 3D viewer could not load. Please reload the page.</div>');return;}
+const F=v=>v/10; // plan units -> feet
+const WALL_H=10, CW_H=5;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const sky=getComputedStyle(document.documentElement).getPropertyValue('--sky').trim()||'#dfe9ef';
+scene.background=new THREE.Color(sky);
+const camera=new THREE.PerspectiveCamera(42,1,0.5,800);
+const controls=new THREE.OrbitControls(camera,canvas);
+controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.05; controls.minDistance=12; controls.maxDistance=220;
+const C={x:30,z:28.7};
+function home(){camera.position.set(C.x+52,58,C.z+62);controls.target.set(C.x-8,0,C.z);controls.update();}
+function topView(){camera.position.set(C.x,95,C.z+0.01);controls.target.set(C.x,0,C.z);controls.update();}
+scene.add(new THREE.HemisphereLight(0xffffff,0xa8a192,0.62));
+const sun=new THREE.DirectionalLight(0xffffff,0.62); sun.position.set(70,90,40); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:10,far:250});
+sun.target.position.set(C.x,0,C.z); scene.add(sun,sun.target);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.9});
+const mat={plinth:M(0x8e8476),band:M(0x6e6259),col:M(0xe4dccd),wall:M(0xefe8da),cw:M(0xc9c3b8),floor:{bed:M(0xF3DDB5),bath:M(0xCDE6EF),kit:M(0xF7CFB0),pooja:M(0xF7E38A),hall:M(0xE2EDD9),util:M(0xE6E1D3)},
+  stair:M(0xd9d3c7),door:M(0x8a5a3b),gate:M(0x4a4f52),paving:M(0xcbc6bb),grass:M(0x9fc884),land:M(0xb9d99f),
+  glass:new THREE.MeshStandardMaterial({color:0x9fc7dc,transparent:true,opacity:0.45,roughness:0.1}),
+  slab:M(0xd9d2c4),part:M(0xb08a62)};
+let group=null, roof=null, labelGroup=null;
+function box(x,z,w,d,y0,h,m,shadow=true){
+  if(w<=0||d<=0||h<=0)return;
+  const g=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); g.position.set(x+w/2,y0+h/2,z+d/2);
+  g.castShadow=shadow; g.receiveShadow=true; group.add(g); return g;
+}
+function label(text,x,z){
+  const cv=document.createElement('canvas'); const ctx=cv.getContext('2d'); const fs=44;
+  ctx.font=`700 ${fs}px "IBM Plex Sans Condensed",Arial,sans-serif`; const w=Math.ceil(ctx.measureText(text).width)+28;
+  cv.width=w; cv.height=fs+22; ctx.font=`700 ${fs}px "IBM Plex Sans Condensed",Arial,sans-serif`;
+  ctx.fillStyle='rgba(255,255,255,0.88)'; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#1d2320'; ctx.textBaseline='middle'; ctx.fillText(text,14,cv.height/2);
+  const t=new THREE.CanvasTexture(cv); t.anisotropy=4;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));
+  const k=0.055; s.scale.set(cv.width*k/1.6,cv.height*k/1.6,1); s.position.set(x,3.2,z); s.renderOrder=10; labelGroup.add(s);
+}
+function build(o){
+  if(group){scene.remove(group);group.traverse(n=>{if(n.geometry)n.geometry.dispose();});}
+  group=new THREE.Group(); scene.add(group);
+  labelGroup=new THREE.Group(); group.add(labelGroup);
+  const d=DATA[o];
+  // ground
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(140,140),mat.grass); g.rotation.x=-Math.PI/2; g.position.set(C.x,-0.02,C.z); g.receiveShadow=true; group.add(g);
+  box(37,0,23,57.4,-0.01,0.02,mat.land,false);
+  box(0.75,0.75,35.5,55.9,0,0.05,mat.paving,false);
+  // compound wall around 37 ft plan area with gates on east side
+  box(0,0,37,0.75,0,CW_H,mat.cw); box(0,0,0.75,57.4,0,CW_H,mat.cw); box(36.25,0,0.75,57.4,0,CW_H,mat.cw);
+  [[0,20.75],[23.75,25.25],[34.25,37]].forEach(([a,b])=>box(a,56.65,b-a,0.75,0,CW_H,mat.cw));
+  // floors
+  d.floors.forEach(([k,x,y,w,h])=>box(F(x),F(y),F(w),F(h),0.05,0.1,mat.floor[k],false));
+  // walls (Bath 3 kept low with its own roof); stone plinth band 1'6"
+  d.walls.forEach(([x,y,w,h])=>{const H=(x>=307)?8:WALL_H; box(F(x),F(y),F(w),F(h),0,1.5,mat.plinth); box(F(x),F(y),F(w),F(h),1.5,H-1.5,mat.wall);});
+  box(30.6,3.6,5.3,9.3,8,0.4,mat.band);
+  // windows: sill + lintel + glass
+  d.wins.forEach(([x,y,w,h,vent])=>{const s=vent?5.5:3, t=7;
+    box(F(x),F(y),F(w),F(h),0,1.5,mat.plinth); box(F(x),F(y),F(w),F(h),1.5,s-1.5,mat.wall);
+    {const P=vent?1:1.5, vert=w<h; let cx,cz,cw,cd;
+     if(vert){cw=P; cd=F(h)+1; cz=F(y)-0.5; cx=(x<150)?F(x)-P:F(x)+F(w);} else {cd=P; cw=F(w)+1; cx=F(x)-0.5; cz=(y<100)?F(y)-P:F(y)+F(h);}
+     box(cx,cz,cw,cd,t+0.05,0.25,mat.band);} box(F(x),F(y),F(w),F(h),t,WALL_H-t,mat.wall);
+    const gl=w>h?[F(x),F(y)+F(h)/2-0.05,F(w),0.1]:[F(x)+F(w)/2-0.05,F(y),0.1,F(h)]; box(gl[0],gl[1],gl[2],gl[3],s,t-s,mat.glass,false);});
+  // door lintels (7 ft)
+  d.lint.forEach(([x,y,w,h])=>box(F(x),F(y),F(w),F(h),7,WALL_H-7,mat.wall));
+  // door leaves (gates in compound wall are lower, metal)
+  d.leaves.forEach(([x1,y1,x2,y2])=>{const gate=y1>=560; const L=Math.hypot(x2-x1,y2-y1)/10, h=gate?4.5:7;
+    const m=new THREE.Mesh(new THREE.BoxGeometry(L,h,0.15),gate?mat.gate:mat.door);
+    m.position.set(F((x1+x2)/2),h/2,F((y1+y2)/2)); m.rotation.y=-Math.atan2(y2-y1,x2-x1); m.castShadow=true; group.add(m);});
+  // partitions (pooja screen)
+  d.parts.forEach(([x,y,w,h,k])=>box(F(x),F(y),F(w),F(h),0,k==='counter'?3:7,k==='counter'?mat.stair:mat.part));
+  // dog-leg stairs: lower flight (y 46.4-50.4) climbs south, landing, upper flight (42.4-46.4) climbs north
+  const sz=d.stairZ;
+  for(let i=0;i<10;i++){ box(18-1*(i+1),sz+4,1,4,0,0.5*(i+1),mat.stair); }
+  box(4.5,sz,3.5,8,0,5,mat.stair);
+  for(let j=0;j<10;j++){ box(8+1*j,sz,1,4,0,5+0.5*(j+1),mat.stair); }
+  // roof slab (toggle)
+  roof=new THREE.Group(); const keep=group; group=roof;
+  box(0.75,0.75,35.5,d.slabD,WALL_H,0.6,mat.slab);
+  const x0=0.75,z0=0.75,W=35.5,DD=d.slabD, ph=3, pt=0.5, py=WALL_H+0.6;
+  box(x0,z0,W,0.15,WALL_H,0.6,mat.band); box(x0,z0+DD-0.15,W,0.15,WALL_H,0.6,mat.band); box(x0,z0,0.15,DD,WALL_H,0.6,mat.band); box(x0+W-0.15,z0,0.15,DD,WALL_H,0.6,mat.band);
+  [[x0,z0,W,pt],[x0,z0+DD-pt,W,pt],[x0,z0,pt,DD],[x0+W-pt,z0,pt,DD]].forEach(([a,b,c,e])=>{box(a,b,c,e,py,ph,mat.wall);box(a-0.08,b-0.08,c+0.16,e+0.16,py+ph,0.2,mat.band);});
+  // stair headroom (mumty) over the staircase, open towards north
+  box(4.5,sz,13.5,0.5,py,7.5,mat.wall); box(4.5,sz+7.5,13.5,0.5,py,7.5,mat.wall); box(4.5,sz,0.5,8,py,7.5,mat.wall);
+  box(4.2,sz-0.3,14.4,8.6,py+7.5,0.4,mat.band);
+  group=keep; group.add(roof);
+  // columns under slab projection (front and north passage)
+  const fz=z0+DD-0.75; [[18.25,fz],[35.25,fz],[35.25,14],[35.25,26],[35.25,38]].forEach(([a,b])=>{box(a,b,0.75,0.75,0,1.5,mat.plinth);box(a,b,0.75,0.75,1.5,WALL_H-1.5,mat.col);});
+  // gate pillars with caps
+  [[19.5,56.4],[23.75,56.4],[34.25,56.4]].forEach(([a,b])=>{const w=(a===23.75)?1.5:1.25; box(a,b,w,1.25,0,6,mat.cw); box(a-0.15,b-0.15,w+0.3,1.55,6,0.35,mat.band);});
+  roof.visible=document.getElementById('roof').getAttribute('aria-pressed')==='true';
+  // labels
+  d.labels.forEach(([t,x,y])=>label(t,F(x),F(y)));
+  labelGroup.visible=document.getElementById('labels').getAttribute('aria-pressed')==='true';
+}
+function size(){const r=stage.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix();}
+new ResizeObserver(size).observe(stage);
+const ob={1:document.getElementById('o1'),2:document.getElementById('o2'),7:document.getElementById('o7'),8:document.getElementById('o8')};
+Object.entries(ob).forEach(([k,b])=>b.addEventListener('click',()=>{Object.values(ob).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');build(k);}));
+const tg=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(v));fn(v);});};
+tg('roof',v=>{if(roof)roof.visible=v;document.getElementById('roof').textContent=v?'Hide roof':'Show roof';});
+tg('labels',v=>{if(labelGroup)labelGroup.visible=v;});
+document.getElementById('top').addEventListener('click',topView);
+document.getElementById('front').addEventListener('click',()=>{camera.position.set(18.5,9,118);controls.target.set(18.5,7,28.7);controls.update();});
+document.getElementById('side').addEventListener('click',()=>{camera.position.set(118,9,26);controls.target.set(18.5,7,26);controls.update();});
+document.getElementById('reset').addEventListener('click',home);
+build('1'); size(); home();
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
+})();
+</script>
+
+<p style="text-align:center;margin:24px 0"><a href="./" style="font:600 15px system-ui,sans-serif;color:#7a5a46">← మన ఇల్లు · back to all plans</a></p>
+</body>
+</html>
