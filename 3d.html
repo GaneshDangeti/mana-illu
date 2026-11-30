@@ -421,10 +421,20 @@ const OPT={
  8:{front:40.75,clad:[19.6,40.75,5.6],stairZ:40.75,slabD:48,furn:'B',pooja:[21,39],poojaBack:[20.2,40.0,4.5],shoe:true}};
 function bedSet(x,z,acc){box(x,z,5,6.5,0,1.3,mat.woodDark);box(x+0.1,z+0.3,4.8,6,1.3,0.7,mat.white);box(x+0.2,z+0.4,1.9,1.1,2.0,0.4,mat.cream);box(x+2.9,z+0.4,1.9,1.1,2.0,0.4,mat.cream);
   box(x+0.3,z+3.2,4.4,3.1,2.0,0.15,acc===mat.teal?mat.sage:mat.teal);box(x-1.6,z,8.2,0.25,0.15,7,acc);box(x-1.3,z+0.3,1.1,1.3,0,1.8,mat.wood);box(x+5.2,z+0.3,1.1,1.3,0,1.8,mat.wood);}
+// 6'x6' bed with the headboard on the SOUTH wall (xs = inner face of that wall), centred at zc
+function bed6(xs,zc,acc,stands){const W=6.1,z1=zc-W/2;
+  box(xs,z1,0.3,W,0.15,4.0,acc); box(xs+0.3,z1,6,W,0,1.3,mat.woodDark); box(xs+0.4,z1+0.1,5.8,W-0.2,1.3,0.7,mat.white);
+  box(xs+0.55,z1+0.3,1.1,2.5,2.0,0.4,mat.cream); box(xs+0.55,z1+W-2.8,1.1,2.5,2.0,0.4,mat.cream);
+  box(xs+3.0,z1+0.05,3.15,W-0.1,2.0,0.15,acc===mat.teal?mat.sage:mat.teal);
+  (stands||[]).forEach(z=>box(xs+0.3,z,1.3,1.2,0,1.8,mat.wood));}
+// 1'-9.6" (1.8 ft) deep full-height cupboard against the WEST wall (z = inner face), from x1 to x2
+function cupboard(x1,x2,z){const L=x2-x1; box(x1,z,L,1.8,0,7,mat.wood); const n=Math.round(L/1.5);
+  for(let i=1;i<n;i++) box(x1+i*L/n-0.03,z+1.8,0.06,0.02,0.2,6.6,mat.woodDark);
+  for(let i=0;i<n;i++) box(x1+(i+0.5)*L/n+(i%2?-0.45:0.35),z+1.8,0.06,0.08,3.0,1.0,mat.rim);}
 function furnish(o){
   const k=OPT[o];
-  bedSet(5.5,4.55,mat.teal); box(12.6,5,1.85,6,0,7,mat.wood);          // bedroom 1
-  bedSet(22.4,4.55,mat.sage); box(24,16.85,5.4,1.85,0,7,mat.wood);       // bedroom 2
+  bed6(4.5,12.4,mat.teal,[8.05,15.55]); cupboard(6.8,14.4,4.5);           // bedroom 1: bed on the south wall between the two windows, cupboard on the west wall
+  bed6(20.1,12.15,mat.sage); cupboard(21.2,29.4,4.5);                    // bedroom 2: bed on the south wall between the bath and room doors
   box(17.6,4.6,1.4,1.3,0,1.4,mat.white); box(15.1,9.5,0.9,1.6,2.6,0.4,mat.white); // bath 1
   box(33.3,4.4,1.4,1.3,0,1.4,mat.white);                                  // bath 3
   if(k.furn==='A'){
