@@ -561,7 +561,38 @@ function furnish(o){
       const pot=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.35,1.2,16),M(0x3a3a3a)); pot.position.set(21.0,0.6,27.9); group.add(pot);   // tall plant by the TV wall
       for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(0.5,10,8),M(i%2?0x3f6b2c:0x557f35)); l.scale.set(0.8,1.4,0.8); l.position.set(21.0+(i-2)*0.18,2.0+i*0.35,27.9+(i%2?0.15:-0.15)); group.add(l);}
       TVGLOW=warm; }                                                                         // TV on wood partition
-    box(26.6,20.2,2.8,6.2,0,1.4,mat.grey); box(28.9,20.2,0.55,6.2,1.4,1.3,mat.grey); box(23.6,21.8,2,2.6,0,1.3,mat.wood); box(22.3,20,6.6,6.2,0.11,0.03,mat.rug);
+    box(22.3,20,6.6,6.2,0.11,0.03,mat.rug);
+    // 3-seater recliner sofa against the north wall, facing the TV (seat nearest the dining side shown reclined)
+    { const lea=M(0x4b4e53,{roughness:0.45,metalness:0.05}), lea2=M(0x5a5e64,{roughness:0.45}), X0=26.55, Z0=20.0, SW=1.95;
+      box(X0,Z0,2.9,0.55,0,2.35,lea); box(X0,Z0+0.55+3*SW,2.9,0.55,0,2.35,lea);                   // arms
+      for(let i=0;i<3;i++){ const z=Z0+0.55+i*SW, rec=(i===2);
+        box(X0+0.1,z+0.04,2.75,SW-0.08,0.25,1.05,lea);                                             // base
+        box(X0+(rec?0.15:0.35),z+0.08,2.15,SW-0.16,1.3,0.45,lea2);                                   // seat cushion
+        if(rec){ rbox(X0+2.35,2.25,z+SW/2,0.55,2.5,SW-0.16,0.55,lea2); box(X0-1.25,z+0.1,1.3,SW-0.2,0.95,0.35,lea2); box(X0-0.05,z+0.15,0.2,SW-0.3,0.85,0.1,mat.black); }   // reclined back + footrest out
+        else { box(X0+2.3,z+0.06,0.55,SW-0.12,1.3,2.3,lea2); box(X0+2.05,z+0.15,0.3,SW-0.3,2.2,0.9,lea2); }                // upright back + head cushion
+        box(X0-0.02,z+SW*0.5-0.15,0.04,0.3,0.6,0.08,mat.rim); }                                      // recline handle
+      box(X0+2.9,Z0,0.45,6.95,0,0.25,mat.black); }
+    // accent armchair on the west side, facing the table
+    { const fab=M(0xb07a4f,{roughness:0.9}), fab2=M(0xc28b5c,{roughness:0.9});
+      box(23.4,19.35,2.4,2.3,0.35,0.95,fab); box(23.55,19.45,2.1,1.9,1.3,0.4,fab2); box(23.4,19.35,2.4,0.45,1.3,1.6,fab); box(23.4,19.35,0.4,2.3,0.35,1.75,fab); box(25.4,19.35,0.4,2.3,0.35,1.75,fab);
+      [[23.5,19.45],[25.6,19.45],[23.5,21.45],[25.6,21.45]].forEach(([x,z])=>box(x,z,0.12,0.12,0,0.35,mat.woodDark)); }
+    // glass coffee table on a black metal frame, with a TV remote and a PS5 DualSense controller on it
+    { const gl=new THREE.MeshStandardMaterial({color:0xcfe6ea,transparent:true,opacity:0.35,roughness:0.05,metalness:0.1});
+      box(22.9,22.3,2.2,3.4,1.38,0.06,gl); box(22.95,22.35,2.1,3.3,0.45,0.04,gl);                    // top + lower shelf
+      [[22.9,22.3],[25.0,22.3],[22.9,25.6],[25.0,25.6]].forEach(([x,z])=>box(x,z,0.1,0.1,0,1.38,mat.black));
+      box(22.9,22.3,2.2,0.08,1.3,0.08,mat.black); box(22.9,25.62,2.2,0.08,1.3,0.08,mat.black); box(22.9,22.3,0.08,3.4,1.3,0.08,mat.black); box(25.02,22.3,0.08,3.4,1.3,0.08,mat.black);
+      const r=new THREE.Group(); r.position.set(23.5,1.47,23.0); r.rotation.y=0.3; group.add(r);    // remote
+      box(-0.08,-0.3,0.16,0.6,0,0.05,mat.black,r); [[-0.03,-0.2],[0.02,-0.2],[-0.03,-0.05],[0.02,-0.05]].forEach(([x,z])=>box(x,z,0.03,0.03,0.05,0.01,mat.grey2,r)); box(-0.03,0.15,0.06,0.06,0.05,0.012,M(0xc0392b),r);
+      const c=new THREE.Group(); c.position.set(24.2,1.47,24.4); c.rotation.y=-0.5; group.add(c);     // DualSense
+      const wh=M(0xf4f4f2,{roughness:0.4}), bk=M(0x1b1c1e,{roughness:0.4});
+      const P=(geo,m,x,y,z,sx,sy,sz)=>{const q=new THREE.Mesh(geo,m); q.position.set(x,y,z); q.scale.set(sx,sy,sz); c.add(q);};
+      P(new THREE.SphereGeometry(0.1,14,10),wh,-0.17,0.06,0.07,1,0.7,1.5); P(new THREE.SphereGeometry(0.1,14,10),wh,0.17,0.06,0.07,1,0.7,1.5);   // grips
+      P(new THREE.BoxGeometry(0.42,0.08,0.2),wh,0,0.07,-0.02,1,1,1); P(new THREE.BoxGeometry(0.2,0.02,0.12),bk,0,0.115,-0.05,1,1,1);             // body + touchpad
+      P(new THREE.BoxGeometry(0.16,0.07,0.14),bk,0,0.065,0.08,1,1,1);                                                                            // black centre
+      [[-0.08,0.04],[0.08,0.04]].forEach(([x,z])=>P(new THREE.CylinderGeometry(0.03,0.03,0.04,12),bk,x,0.12,z,1,1,1));                          // sticks
+      [[0.15,-0.06],[0.19,-0.02],[0.15,0.02],[0.11,-0.02]].forEach(([x,z])=>P(new THREE.SphereGeometry(0.014,8,6),M(0x9aa0a6),x,0.115,z,1,0.5,1));   // face buttons
+      [[-0.15,-0.06],[-0.15,0.0],[-0.18,-0.03],[-0.12,-0.03]].forEach(([x,z])=>P(new THREE.BoxGeometry(0.02,0.01,0.02),M(0x9aa0a6),x,0.115,z,1,1,1));   // d-pad
+      P(new THREE.BoxGeometry(0.2,0.005,0.01),M(0x4aa3ff,{emissive:0x2a7bff,emissiveIntensity:1}),0,0.112,-0.115,1,1,1); }                    // light bar
     // dining (x 10.3–19.6 × z 19.25–31.1): 6-seater table turned west–east and pushed to the painting wall, crockery unit on the west wall, painting on the south wall
     box(12.2,22.0,3.1,6.0,2.3,0.2,mat.wood); [[12.4,22.2],[15.0,22.2],[12.4,27.6],[15.0,27.6]].forEach(([x,z])=>box(x,z,0.2,0.2,0,2.3,mat.woodDark));
     [22.5,24.35,26.2].forEach(z=>{box(10.65,z,1.3,1.3,0,1.5,mat.cream); box(10.45,z,0.2,1.3,1.5,1.6,mat.cream); box(15.65,z,1.3,1.3,0,1.5,mat.cream); box(16.95,z,0.2,1.3,1.5,1.6,mat.cream);});
