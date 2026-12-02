@@ -1,16 +1,16 @@
 # మన ఇల్లు · Our House
 
-House plans for our 60 × 57.4 ft plot: eight floor-plan options, colour plans, PDFs in Telugu and English, and the modern 3D design (morning and night) placed in the real surroundings. The site opens in Telugu, with an English switch at the top right.
+Final ground floor plan for our plot near Mummidivaram (west 57', east/road 60', north & south 57'-5"). The site opens in Telugu, with an English switch at the top right.
 
 Website: https://ganeshdangeti.github.io/mana-illu/
 
-| Option | Built-up | Inside |
-|---|---|---|
-| 1 (current favourite) | 985 sq ft | 877 sq ft |
-| 2 | 1,026 sq ft | 913 sq ft |
-| 3 | 1,069 sq ft | 952 sq ft |
-| 4 | 1,028 sq ft | 917 sq ft |
-| 5 | 984 sq ft | 878 sq ft |
-| 6 | 1,027 sq ft | 914 sq ft |
-| 7 | 1,027 sq ft | 915 sq ft |
-| 8 | 1,069 sq ft | 954 sq ft |
+| | Size |
+|---|---|
+| Building (outside) | 29'-6" × 35'-3" |
+| Compound wall (outside) | 38'-0" × 57'-5" |
+| Slab (roof) | 36'-6" × 45'-10" |
+| Open land | 19'-0" · 2.50 cents |
+
+Four plans, each in Telugu and English, with a plan page and a details page: detailed (A-01), colour measurements (A-02), easy to read (A-03) and furniture layout (A-04). `final/pdf/Mana-Illu-Plans-16-pages-EN-TE.pdf` is the A3 print set for two-sided printing.
+
+The earlier options 1–8, their PDFs, pictures and the old 3D model are on `old-plans.html`.
