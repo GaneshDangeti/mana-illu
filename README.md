@@ -13,4 +13,4 @@ Website: https://ganeshdangeti.github.io/mana-illu/
 
 Four plans, each in Telugu and English, with a plan page and a details page: detailed (A-01), colour measurements (A-02), easy to read (A-03) and furniture layout (A-04). `final/pdf/Mana-Illu-Plans-16-pages-EN-TE.pdf` is the A3 print set for two-sided printing.
 
-The earlier options 1–8, their PDFs, pictures and the old 3D model are on `old-plans.html`.
+`3d.html` is the 3D model of the final plan (morning / night, walk inside, doors that open). The earlier options 1–8, their PDFs, pictures and the old 3D model (`old-3d.html`) are on `old-plans.html`.
