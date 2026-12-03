@@ -15,4 +15,4 @@ Four plans, each in Telugu and English, with a plan page and a details page: det
 
 `3d.html` is the 3D model of the final plan (morning / night, walk inside, doors that open). The earlier options 1–8, their PDFs, pictures and the old 3D model (`old-3d.html`) are on `old-plans.html`.
 
-`kharchu/` is the house-expenses app (installable on Android, Telugu/English, works offline; entries stay on the phone, with WhatsApp summary and backup file).
+`kharchu/` is the house-expenses app (installable on Android, Telugu/English, works offline). Entries are saved on the phone first and synced to the `mana-illu` Supabase project; every database call needs the family code, which is never stored in this repository.

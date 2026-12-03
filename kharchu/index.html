@@ -87,6 +87,13 @@ textarea.field{min-height:84px;resize:vertical}
 .note{color:var(--muted);font-size:16px;margin:6px 4px}
 .filterbar{display:flex;align-items:center;gap:10px;margin:8px 0}
 .filterbar .chip{flex:none}
+.sync{display:flex;align-items:center;gap:10px;border-radius:16px;padding:10px 14px;margin:10px 0;font-size:17px;font-weight:700;border:1px solid var(--line);background:var(--card);width:100%;text-align:left}
+.sync.ok{color:var(--ok)} .sync.wait{color:#a15c00} .sync.bad{color:var(--danger);border-color:var(--danger)}
+.setup{border:2px solid var(--brand)}
+.setup p{margin:0 0 10px}
+.setup .row{display:flex;gap:8px;flex-wrap:wrap}
+.setup input{flex:1;min-width:200px}
+.go{height:58px;border-radius:16px;border:0;background:var(--brand);color:#fff;font-weight:800;padding:0 20px}
 </style>
 </head>
 <body>
@@ -103,6 +110,11 @@ textarea.field{min-height:84px;resize:vertical}
     <div class="lbl" data-t="total">ఇప్పటి వరకు మొత్తం ఖర్చు</div>
     <div class="amt" id="tTotal">₹0</div>
     <div class="sub"><span><span data-t="month">ఈ నెల</span>: <b id="tMonth">₹0</b></span><span><span data-t="count">ఎన్ని</span>: <b id="tCount">0</b></span></div>
+  </section>
+  <button class="sync" id="syncBar" type="button" hidden></button>
+  <section class="card setup" id="setupCard" hidden>
+    <p data-t="setupMsg">ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.</p>
+    <div class="row"><input class="field" id="codeIn" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="illu-xxxxx-xxxxx-xxxxx-xxxxx"><button class="go" id="codeGo" type="button" data-t="codeGo">సరే</button></div>
   </section>
   <button class="setbtn" id="installBtn" type="button" hidden><span class="e">📲</span><span><span data-t="install">ఫోన్‌లో యాప్‌గా పెట్టు</span><small data-t="installSub">హోమ్ స్క్రీన్‌పై ఐకాన్ వస్తుంది</small></span></button>
   <h2 data-t="byCat">ఏ పనికి ఎంత</h2>
@@ -156,6 +168,9 @@ textarea.field{min-height:84px;resize:vertical}
   <label class="q" for="waNum" data-t="waNum">ఎవరికి పంపాలి? (వాట్సాప్ నంబర్, దేశ కోడ్‌తో – ఉదా: 91XXXXXXXXXX)</label>
   <input class="field" id="waNum" inputmode="tel" autocomplete="off" placeholder="91XXXXXXXXXX">
   <p class="note" data-t="waNumTip">ఖాళీగా వదిలితే, ఎవరికి పంపాలో వాట్సాప్ అడుగుతుంది.</p>
+  <button class="setbtn" id="syncNow" type="button"><span class="e">☁️</span><span><span data-t="syncNow">ఇప్పుడే ఆన్‌లైన్‌కి పంపు</span><small id="lastSync"></small></span></button>
+  <label class="q" for="codeSet" data-t="codeLbl">కుటుంబ కోడ్</label>
+  <div class="setup" style="border:0"><div class="row"><input class="field" id="codeSet" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="illu-xxxxx-xxxxx-xxxxx-xxxxx"><button class="go" id="codeSave" type="button" data-t="codeGo">సరే</button></div></div>
   <button class="setbtn" id="backupBtn" type="button"><span class="e">💾</span><span><span data-t="backup">పూర్తి బ్యాకప్ ఫైల్</span><small data-t="backupSub">ఫోటోలతో సహా అన్నీ – వాట్సాప్ / డ్రైవ్‌కి పంపి దాచుకోండి</small></span></button>
   <button class="setbtn" id="csvBtn" type="button"><span class="e">📊</span><span><span data-t="csv">ఎక్సెల్ ఫైల్ (CSV)</span><small data-t="csvSub">కంప్యూటర్‌లో ఎక్సెల్ / షీట్స్‌లో తెరవొచ్చు</small></span></button>
   <button class="setbtn" id="restoreBtn" type="button"><span class="e">♻️</span><span><span data-t="restore">బ్యాకప్ నుండి తిరిగి తెచ్చు</span><small data-t="restoreSub">కొత్త ఫోన్‌లో లేదా పోయినప్పుడు</small></span></button>
@@ -181,7 +196,7 @@ const T={
   saved:'✓ సేవ్ అయింది',deleted:'తీసేశాం',askDel:'ఈ ఖర్చు తీసేయాలా?',yesDel:'అవును, తీసేయి',no:'వద్దు',empty:'ఇంకా ఏ ఖర్చూ రాయలేదు. కింద పెద్ద బటన్ నొక్కండి.',emptyCat:'ఈ పనికి ఇంకా ఖర్చు లేదు.',
   restored:n=>`${n} ఖర్చులు తిరిగి వచ్చాయి`,badFile:'ఈ ఫైల్ సరైన బ్యాకప్ కాదు',filterOf:c=>`${c} – ఖర్చులు`,all:'అన్ని ఖర్చులు',
   stOk:'✓ ఈ ఫోన్‌లో ఖర్చులు భద్రంగా దాచబడ్డాయి. అయినా నెలకి ఒకసారి బ్యాకప్ ఫైల్ వాట్సాప్‌కి పంపండి.',stMaybe:'ఖర్చులు ఈ ఫోన్‌లో దాచబడ్డాయి. నెలకి ఒకసారి బ్యాకప్ ఫైల్ వాట్సాప్‌కి పంపండి.',
-  waHead:'🏠 మన ఇల్లు – ఖర్చులు',waTotal:'మొత్తం',waRecent:'ఇటీవలి ఖర్చులు',photo:'📷 బిల్లు',lang:'English'},
+  waHead:'🏠 మన ఇల్లు – ఖర్చులు',waTotal:'మొత్తం',waRecent:'ఇటీవలి ఖర్చులు',photo:'📷 బిల్లు',lang:'English',setupMsg:'ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.',codeGo:'సరే',codeLbl:'కుటుంబ కోడ్',syncNow:'ఇప్పుడే ఆన్‌లైన్‌కి పంపు',sOk:'☁️ అన్ని ఖర్చులు ఆన్‌లైన్‌లో సేవ్ అయ్యాయి',sWait:n=>`⏳ ${n} ఖర్చులు ఇంటర్నెట్ వచ్చాక పంపుతుంది`,sBusy:'🔄 ఆన్‌లైన్‌కి పంపుతోంది…',sBad:'⚠️ కుటుంబ కోడ్ తప్పు – గణేష్‌ని అడగండి',sNo:'⚠️ కుటుంబ కోడ్ ఇంకా పెట్టలేదు',codeOk:'✓ కోడ్ సరైనది – ఆన్‌లైన్‌కి కలిపాం',codeBad:'ఈ కోడ్ సరైనది కాదు',noNet:'ఇంటర్నెట్ లేదు – కోడ్ తర్వాత సరిచూస్తాం',last:d=>`చివరిసారి: ${d}`,photoLoading:'ఫోటో వస్తోంది…'},
  en:{title:'House Expenses',total:'Total spent so far',month:'This month',count:'Entries',byCat:'Spent on what',recent:'Recent expenses',showAll:'✕ Show all',more:'Show more',add:'Add expense',
   newExp:'New expense',editExp:'Change expense',howMuch:'How much? (rupees)',amtErr:'Please write the amount',forWhat:'For what?',catErr:'Please choose one',when:'When?',today:'Today',yesterday:'Yesterday',
   toWhom:'Paid to (optional)',toWhomPh:'e.g. Mason Ramu, cement shop',details:'Details (optional)',detailsPh:'e.g. 50 bags of cement',micTip:'🎤 You can also tap the mic on the keyboard and speak.',
@@ -192,7 +207,7 @@ const T={
   saved:'✓ Saved',deleted:'Deleted',askDel:'Delete this expense?',yesDel:'Yes, delete',no:'No',empty:'No expenses yet. Tap the big button below.',emptyCat:'Nothing spent on this yet.',
   restored:n=>`${n} expenses restored`,badFile:'This file is not a valid backup',filterOf:c=>`${c} – expenses`,all:'All expenses',
   stOk:'✓ Expenses are kept safely on this phone. Still, send a backup file to WhatsApp once a month.',stMaybe:'Expenses are kept on this phone. Send a backup file to WhatsApp once a month.',
-  waHead:'🏠 Our House – expenses',waTotal:'Total',waRecent:'Recent expenses',photo:'📷 bill',lang:'తెలుగు'}
+  waHead:'🏠 Our House – expenses',waTotal:'Total',waRecent:'Recent expenses',photo:'📷 bill',lang:'తెలుగు',setupMsg:'To keep expenses online, the family code is needed. Open the link Ganesh sent, or type the code here.',codeGo:'OK',codeLbl:'Family code',syncNow:'Send online now',sOk:'☁️ All expenses are saved online',sWait:n=>`⏳ ${n} expense(s) will be sent when internet is back`,sBusy:'🔄 Sending online…',sBad:'⚠️ Family code is wrong – ask Ganesh',sNo:'⚠️ Family code not set yet',codeOk:'✓ Code is correct – connected online',codeBad:'This code is not correct',noNet:'No internet – the code will be checked later',last:d=>`Last sent: ${d}`,photoLoading:'Loading photo…'}
 };
 const CATS=[
  ['cement','🏗️','సిమెంట్','Cement'],['steel','🔩','ఇనుము / స్టీల్','Steel'],['bricks','🧱','ఇటుకలు','Bricks'],
@@ -219,8 +234,77 @@ const putRow=r=>tx('readwrite',s=>s.put(r));
 const delRow=id=>tx('readwrite',s=>s.delete(id));
 async function persist(){ try{ if(navigator.storage&&navigator.storage.persist) return await navigator.storage.persist(); }catch(e){} return false; }
 
+// ---------------- online (Supabase) ----------------
+const SB_URL='https://icdfuevumlovsfdlyurw.supabase.co', SB_KEY='sb_publishable_VHC-GZjURtkIYDakBUqSvQ_Qvtk_2DG';
+const ls={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}};
+let code=ls.get('kh-code')||'', syncState=code?'idle':'nocode', syncing=false;
+class RpcError extends Error{constructor(status,msg){super(msg);this.status=status;}}
+async function rpc(fn,args){
+  let r; try{ r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)}); }
+  catch(e){ throw new RpcError(0,'offline'); }
+  const txt=await r.text(); let j=null; try{ j=txt?JSON.parse(txt):null; }catch(e){}
+  if(!r.ok) throw new RpcError(r.status,(j&&j.message)||txt||'error');
+  return j;
+}
+const isBadCode=e=>e&&(e.status===401||e.status===403)&&/bad code/i.test(e.message);
+async function checkCode(c){ return !!(await rpc('kh_check',{p_code:c})); }
+function blobToB64(blob){ return new Promise(res=>{const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.readAsDataURL(blob);}); }
+function b64ToBlob(b64,mime){ const bin=atob(b64), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:mime||'image/jpeg'}); }
+async function sync(){
+  if(syncing) return; if(!code){ syncState='nocode'; renderSync(); return; }
+  syncing=true; syncState='busy'; renderSync();
+  try{
+    let local=await allRows();
+    const pend=local.filter(r=>r.sync!=='ok');
+    for(let i=0;i<pend.length;i+=100){
+      const chunk=pend.slice(i,i+100);
+      await rpc('kh_upsert',{p_code:code,p_rows:chunk.map(r=>({id:r.id,amount:r.amount,cat:r.cat,spent_on:r.date,paid_to:r.paidTo||'',note:r.note||'',
+        has_photo:!r.deleted&&!!(r.photo||r.hasPhoto),deleted:!!r.deleted,created_at:new Date(r.created||Date.now()).toISOString()}))});
+      for(const r of chunk){
+        if(r.deleted){ await delRow(r.id); continue; }
+        if(r.photo&&r.photoSync==='pending'){ await rpc('kh_photo_put',{p_code:code,p_id:r.id,p_mime:r.photo.type||'image/jpeg',p_data:await blobToB64(r.photo)}); }
+        await putRow({...r,sync:'ok',photoSync:r.photo?'ok':undefined,hasPhoto:!!(r.photo||r.hasPhoto)});
+      }
+    }
+    // pull what other phones (or this one before) saved
+    const since=ls.get('kh-since')||'1970-01-01T00:00:00Z';
+    const got=await rpc('kh_list',{p_code:code,p_since:since})||[];
+    local=await allRows(); const byId=Object.fromEntries(local.map(r=>[r.id,r])); let max=0;
+    for(const g of got){
+      max=Math.max(max,Date.parse(g.updated_at)||0);
+      const l=byId[g.id]; if(l&&l.sync!=='ok') continue;
+      if(g.deleted){ if(l) await delRow(g.id); continue; }
+      await putRow({id:g.id,amount:Number(g.amount),cat:g.cat,date:g.spent_on,paidTo:g.paid_to||'',note:g.note||'',created:Date.parse(g.created_at)||Date.now(),
+        hasPhoto:!!g.has_photo,photo:(g.has_photo&&l&&l.photo)?l.photo:null,photoSync:(g.has_photo&&l&&l.photo)?'ok':undefined,sync:'ok'});
+    }
+    if(max) ls.set('kh-since',new Date(max-10*60*1000).toISOString());   // 10-minute overlap so nothing is missed
+    ls.set('kh-last',new Date().toISOString());
+    syncState='idle';
+  }catch(e){ syncState=isBadCode(e)?'badcode':'offline'; }
+  syncing=false; const all=await allRows(); pendingN=all.filter(r=>r.sync!=='ok').length; rows=all.filter(r=>!r.deleted); render(); renderSync();
+}
+function renderSync(){
+  const bar=$('syncBar'), n=pendingCount();
+  $('setupCard').hidden=!!code;
+  let cls='ok', txt=t('sOk');
+  if(syncState==='nocode'){ cls='bad'; txt=t('sNo'); }
+  else if(syncState==='badcode'){ cls='bad'; txt=t('sBad'); }
+  else if(syncState==='busy'){ cls='wait'; txt=t('sBusy'); }
+  else if(n>0){ cls='wait'; txt=t('sWait')(n); }
+  bar.className='sync '+cls; bar.textContent=txt; bar.hidden=false;
+  const l=ls.get('kh-last'); $('lastSync').textContent=l?t('last')(new Date(l).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})):'';
+  $('codeSet').value=code;
+}
+let pendingN=0; const pendingCount=()=>pendingN;
+async function setCode(c,from){
+  c=String(c||'').trim(); if(!c) return;
+  try{ if(!(await checkCode(c))){ toast(t('codeBad')); return false; } toast(t('codeOk')); }
+  catch(e){ if(e.status!==0){ toast(t('codeBad')); return false; } toast(t('noNet')); }
+  code=c; ls.set('kh-code',c); ls.set('kh-since',null); syncState='idle'; renderSync(); sync(); return true;
+}
+
 // ---------------- state ----------------
-let rows=[], filter=null, limit=20, editing=null, photoBlob=null, photoURL=null;
+let rows=[], filter=null, limit=20, editing=null, photoBlob=null, photoURL=null, photoDirty=false;
 
 function applyLang(){
   document.documentElement.lang=lang;
@@ -258,12 +342,16 @@ function render(){
     const e=document.createElement('span'); e.className='e'; e.textContent=(CAT[r.cat]||CAT.other)[1];
     const mid=document.createElement('span'); const tt=document.createElement('div'); tt.className='t'; tt.textContent=catName(r.cat);
     const m=document.createElement('div'); m.className='m'; m.textContent=[show(r.date),r.paidTo,r.note].filter(Boolean).join(' · ');
-    mid.append(tt,m); if(r.photo){const ph=document.createElement('div'); ph.className='ph'; ph.textContent=t('photo'); mid.append(ph);}
+    mid.append(tt,m); if(r.photo||r.hasPhoto){const ph=document.createElement('div'); ph.className='ph'; ph.textContent=t('photo'); mid.append(ph);}
     const v=document.createElement('span'); v.className='v'; v.textContent=rupee(r.amount); b.append(e,mid,v);
     b.addEventListener('click',()=>openForm(r)); list.append(b);});
   $('moreBtn').hidden=shown.length<=limit;
 }
-async function load(){ rows=await allRows(); render(); }
+async function load(){
+  let all=await allRows();
+  for(const r of all){ if(!r.sync){ await putRow({...r,sync:'pending',photoSync:r.photo?'pending':undefined}); } }
+  all=await allRows(); pendingN=all.filter(r=>r.sync!=='ok').length; rows=all.filter(r=>!r.deleted); render(); renderSync();
+}
 
 // ---------------- form ----------------
 function setPhoto(blob){ if(photoURL){URL.revokeObjectURL(photoURL); photoURL=null;} photoBlob=blob||null;
@@ -274,7 +362,8 @@ function openForm(r){
   editing=r||null; $('formTitle').textContent=r?t('editExp'):t('newExp');
   $('amt').value=r?String(r.amount):''; $('paid').value=r?r.paidTo||'':''; $('note').value=r?r.note||'':''; setDate(r?r.date:iso(new Date()));
   buildCatGrid(); if(r){const b=$('catGrid').querySelector(`[data-id="${r.cat}"]`); if(b) b.setAttribute('aria-pressed','true');}
-  setPhoto(r?r.photo:null); $('delBtn').hidden=!r; $('amtErr').hidden=true; $('catErr').hidden=true;
+  setPhoto(r?r.photo:null); photoDirty=false; $('delBtn').hidden=!r;
+  if(r&&r.hasPhoto&&!r.photo&&code){ const id=r.id; $('photoBtn').textContent=t('photoLoading'); rpc('kh_photo_get',{p_code:code,p_id:id}).then(async res=>{ const p=res&&res[0]; if(p&&editing&&editing.id===id&&!photoDirty){ const b=b64ToBlob(p.data,p.mime); setPhoto(b); const cur=(await allRows()).find(x=>x.id===id); if(cur&&cur.sync==='ok') await putRow({...cur,photo:b,photoSync:'ok'}); } }).catch(()=>{}).finally(()=>{ $('photoBtn').textContent=t('takePhoto'); }); } $('amtErr').hidden=true; $('catErr').hidden=true;
   $('form').hidden=false; $('addBtn').hidden=true; history.pushState({v:'form'},'');
   if(!r) setTimeout(()=>$('amt').focus(),150);
 }
@@ -284,9 +373,11 @@ async function save(){
   const sel=$('catGrid').querySelector('[aria-pressed="true"]');
   let ok=true; if(!(amount>0)){$('amtErr').hidden=false; ok=false;} if(!sel){$('catErr').hidden=false; ok=false;}
   if(!ok){ (amount>0?$('catGrid'):$('amt')).scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  const keepOld=!photoDirty&&editing;
   const r={id:editing?editing.id:(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),created:editing?editing.created:Date.now(),
-    amount:Math.round(amount*100)/100,cat:sel.dataset.id,date:$('date').value||iso(new Date()),paidTo:$('paid').value.trim(),note:$('note').value.trim(),photo:photoBlob||null};
-  await putRow(r); await persist(); await load(); history.back(); toast(t('saved'));
+    amount:Math.round(amount*100)/100,cat:sel.dataset.id,date:$('date').value||iso(new Date()),paidTo:$('paid').value.trim(),note:$('note').value.trim(),
+    photo:photoBlob||null,hasPhoto:!!photoBlob||!!(keepOld&&editing.hasPhoto),photoSync:photoBlob?(photoDirty?'pending':(editing&&editing.photoSync)||'ok'):undefined,sync:'pending'};
+  await putRow(r); await persist(); await load(); history.back(); toast(t('saved')); sync();
 }
 // shrink photos so the phone does not fill up
 function shrink(file){ return new Promise(res=>{ const img=new Image(); const u=URL.createObjectURL(file);
@@ -330,8 +421,8 @@ async function restore(file){
   try{ const j=JSON.parse(await file.text()); if(!j||j.app!=='mana-illu-kharchu'||!Array.isArray(j.rows)) throw 0;
     let n=0; for(const r of j.rows){ if(!r||!r.id||!(Number(r.amount)>0)) continue;
       const photo=(typeof r.photo==='string'&&r.photo.startsWith('data:image/'))?await (await fetch(r.photo)).blob():null;
-      await putRow({id:String(r.id),created:Number(r.created)||Date.now(),amount:Number(r.amount),cat:CAT[r.cat]?r.cat:'other',date:/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:iso(new Date()),paidTo:String(r.paidTo||''),note:String(r.note||''),photo}); n++; }
-    await load(); toast(t('restored')(n));
+      await putRow({id:String(r.id),created:Number(r.created)||Date.now(),amount:Number(r.amount),cat:CAT[r.cat]?r.cat:'other',date:/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:iso(new Date()),paidTo:String(r.paidTo||''),note:String(r.note||''),photo,hasPhoto:!!photo,photoSync:photo?'pending':undefined,sync:'pending'}); n++; }
+    await load(); toast(t('restored')(n)); sync();
   }catch(e){ toast(t('badFile')); }
 }
 
@@ -344,10 +435,10 @@ $('dToday').addEventListener('click',()=>setDate(iso(new Date())));
 $('dYest').addEventListener('click',()=>{const y=new Date(); y.setDate(y.getDate()-1); setDate(iso(y));});
 $('date').addEventListener('change',e=>setDate(e.target.value));
 $('photoBtn').addEventListener('click',()=>$('photoIn').click());
-$('photoIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0]; if(f) setPhoto(await shrink(f)); e.target.value='';});
-$('photoDel').addEventListener('click',()=>setPhoto(null));
+$('photoIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0]; if(f){ setPhoto(await shrink(f)); photoDirty=true; } e.target.value='';});
+$('photoDel').addEventListener('click',()=>{ setPhoto(null); photoDirty=true; });
 $('photoPrev').addEventListener('click',()=>{ if(photoURL) window.open(photoURL,'_blank'); });
-$('delBtn').addEventListener('click',async()=>{ if(!editing) return; if(await ask(t('askDel'),t('yesDel'),t('no'))){ await delRow(editing.id); await load(); history.back(); toast(t('deleted')); } });
+$('delBtn').addEventListener('click',async()=>{ if(!editing) return; if(await ask(t('askDel'),t('yesDel'),t('no'))){ await putRow({...editing,deleted:true,sync:'pending'}); await load(); history.back(); toast(t('deleted')); sync(); } });
 $('moreBtn').addEventListener('click',()=>{limit+=30; render();});
 $('clearFilter').addEventListener('click',()=>{filter=null; limit=20; render();});
 $('langBtn').addEventListener('click',()=>{lang=lang==='te'?'en':'te'; try{localStorage.setItem('kh-lang',lang);}catch(e){} applyLang();});
@@ -361,6 +452,13 @@ $('backupBtn').addEventListener('click',backup);
 $('csvBtn').addEventListener('click',csv);
 $('restoreBtn').addEventListener('click',()=>$('restoreIn').click());
 $('restoreIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0]; if(f) restore(f); e.target.value='';});
+$('codeGo').addEventListener('click',()=>setCode($('codeIn').value));
+$('codeSave').addEventListener('click',()=>setCode($('codeSet').value));
+$('syncNow').addEventListener('click',()=>sync());
+$('syncBar').addEventListener('click',()=>{ if(syncState==='nocode'||syncState==='badcode') $('codeIn').focus(); else sync(); });
+window.addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') sync(); });
+setInterval(()=>{ if(document.visibilityState==='visible') sync(); },60000);
 // phone back button closes the open screen instead of leaving the app
 window.addEventListener('popstate',()=>{ if(!$('modal').hidden){$('modal').hidden=true;} if(!$('form').hidden) closeForm(); if(!$('settings').hidden){$('settings').hidden=true; $('addBtn').hidden=false;} });
 // install as an app
@@ -370,7 +468,8 @@ $('installBtn').addEventListener('click',async()=>{ if(!deferred) return; deferr
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;});
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 
-applyLang(); load().catch(()=>{ const l=$('list'); l.textContent=''; const p=document.createElement('div'); p.className='empty'; p.textContent='⚠️ Storage not available'; l.append(p); });
+(()=>{ const m=location.hash.match(/[#&]c=([A-Za-z0-9-]{8,60})/); if(m){ history.replaceState(null,'',location.pathname); setCode(m[1]); } })();
+applyLang(); load().then(()=>sync()).catch(()=>{ const l=$('list'); l.textContent=''; const p=document.createElement('div'); p.className='empty'; p.textContent='⚠️ Storage not available'; l.append(p); });
 })();
 </script>
 </body>
