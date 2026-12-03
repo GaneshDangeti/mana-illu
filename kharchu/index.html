@@ -87,6 +87,21 @@ textarea.field{min-height:84px;resize:vertical}
 .note{color:var(--muted);font-size:16px;margin:6px 4px}
 .filterbar{display:flex;align-items:center;gap:10px;margin:8px 0}
 .filterbar .chip{flex:none}
+html[lang="en"] body{font-family:system-ui,-apple-system,"Roboto","Segoe UI",Arial,"Noto Sans Telugu",sans-serif}
+.who{display:flex;align-items:center;justify-content:center;padding-bottom:30px}
+.whobox{max-width:440px;width:100%;text-align:center;padding-top:28px}
+.whobox img{width:84px;height:84px;border-radius:22px}
+.whobox h1{font-size:24px;margin:10px 0 4px}
+.whoq{font-size:22px;font-weight:800;margin:22px 0 14px;line-height:1.35}
+.whoq span{display:block;font-family:system-ui,"Roboto",sans-serif;font-size:18px;font-weight:600;color:var(--muted)}
+.person{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;border:2px solid var(--line);background:var(--card);border-radius:22px;padding:14px 18px;margin:12px 0;text-align:left}
+.person .e{font-size:44px}
+.person b{display:block;font-size:26px}
+.person small{display:block;font-size:17px;color:var(--muted);font-weight:600}
+.person.en b,.person.en small{font-family:system-ui,"Roboto",sans-serif}
+.pin{width:100%;text-align:center;font-size:40px;letter-spacing:14px;font-weight:800;border:2px solid var(--brand);border-radius:18px;padding:12px;background:var(--card);margin:6px 0 10px}
+.whobox .big{width:100%;margin-top:6px}
+.whobox .chip{margin-top:14px}
 .total .amt.neg{color:#ffd7cf}
 .total .warn{background:rgba(0,0,0,.18);border-radius:12px;padding:6px 10px;margin-top:8px;font-weight:700;font-size:16px}
 .sentbtn{border:2px solid var(--ok);color:var(--ok)}
@@ -122,10 +137,6 @@ textarea.field{min-height:84px;resize:vertical}
   </section>
   <button class="setbtn sentbtn" id="sentBtn" type="button" hidden><span class="e">💰</span><span><span data-t="addSent">పంపిన డబ్బు రాయండి</span><small data-t="addSentSub">ఇంటి కోసం పంపిన డబ్బు</small></span></button>
   <button class="sync" id="syncBar" type="button" hidden></button>
-  <section class="card setup" id="setupCard" hidden>
-    <p data-t="setupMsg">ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.</p>
-    <div class="row"><input class="field" id="codeIn" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="illu-xxxxx-xxxxx-xxxxx-xxxxx"><button class="go" id="codeGo" type="button" data-t="codeGo">సరే</button></div>
-  </section>
   <button class="setbtn" id="installBtn" type="button" hidden><span class="e">📲</span><span><span data-t="install">ఫోన్‌లో యాప్‌గా పెట్టు</span><small data-t="installSub">హోమ్ స్క్రీన్‌పై ఐకాన్ వస్తుంది</small></span></button>
   <h2 data-t="byCat">ఏ పనికి ఎంత</h2>
   <div class="cats" id="cats"></div>
@@ -181,9 +192,7 @@ textarea.field{min-height:84px;resize:vertical}
   <input class="field" id="waNum" inputmode="tel" autocomplete="off" placeholder="91XXXXXXXXXX">
   <p class="note" data-t="waNumTip">ఖాళీగా వదిలితే, ఎవరికి పంపాలో వాట్సాప్ అడుగుతుంది.</p>
   <button class="setbtn" id="syncNow" type="button"><span class="e">☁️</span><span><span data-t="syncNow">ఇప్పుడే ఆన్‌లైన్‌కి పంపు</span><small id="lastSync"></small></span></button>
-  <button class="setbtn" id="senderToggle" type="button"><span class="e">💰</span><span><span id="senderTxt"></span><small data-t="senderSub">డబ్బు పంపే వారి ఫోన్‌లో మాత్రమే ఆన్ చేయండి</small></span></button>
-  <label class="q" for="codeSet" data-t="codeLbl">కుటుంబ కోడ్</label>
-  <div class="setup" style="border:0"><div class="row"><input class="field" id="codeSet" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="illu-xxxxx-xxxxx-xxxxx-xxxxx"><button class="go" id="codeSave" type="button" data-t="codeGo">సరే</button></div></div>
+  <button class="setbtn" id="switchUser" type="button"><span class="e">👤</span><span><span id="whoTxt"></span><small data-t="switchSub">వేరే వ్యక్తిగా లోపలికి వెళ్ళడానికి</small></span></button>
   <button class="setbtn" id="backupBtn" type="button"><span class="e">💾</span><span><span data-t="backup">పూర్తి బ్యాకప్ ఫైల్</span><small data-t="backupSub">ఫోటోలతో సహా అన్నీ – వాట్సాప్ / డ్రైవ్‌కి పంపి దాచుకోండి</small></span></button>
   <button class="setbtn" id="csvBtn" type="button"><span class="e">📊</span><span><span data-t="csv">ఎక్సెల్ ఫైల్ (CSV)</span><small data-t="csvSub">కంప్యూటర్‌లో ఎక్సెల్ / షీట్స్‌లో తెరవొచ్చు</small></span></button>
   <button class="setbtn" id="restoreBtn" type="button"><span class="e">♻️</span><span><span data-t="restore">బ్యాకప్ నుండి తిరిగి తెచ్చు</span><small data-t="restoreSub">కొత్త ఫోన్‌లో లేదా పోయినప్పుడు</small></span></button>
@@ -191,6 +200,24 @@ textarea.field{min-height:84px;resize:vertical}
   <p class="note" id="storeNote"></p>
 </section>
 
+<section class="sheet who" id="who" hidden>
+  <div class="whobox">
+    <img src="icon-192.png" alt="">
+    <h1>ఇంటి ఖర్చులు · <span style="font-family:system-ui,Roboto,sans-serif">House Expenses</span></h1>
+    <div id="whoPick">
+      <p class="whoq">ఎవరు వాడుతున్నారు?<span>Who is using this phone?</span></p>
+      <button class="person" type="button" data-user="easwari"><span class="e">👩</span><span><b>ఈశ్వరి</b><small>తెలుగులో</small></span></button>
+      <button class="person en" type="button" data-user="ganesh"><span class="e">👨</span><span><b>Ganesh</b><small>English</small></span></button>
+    </div>
+    <div id="whoPin" hidden>
+      <p class="whoq" id="pinQ"></p>
+      <input class="pin" id="pinIn" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="PIN">
+      <div class="err" id="pinErr" hidden></div>
+      <button class="big save" id="pinGo" type="button"></button>
+      <button class="chip" id="pinBack" type="button"></button>
+    </div>
+  </div>
+</section>
 <div class="modal" id="modal" hidden><div class="box"><p id="modalText"></p><div class="row"><button class="big cancel" id="mNo" type="button"></button><button class="big save" id="mYes" type="button"></button></div></div></div>
 <div class="toast" id="toast" hidden></div>
 
@@ -209,7 +236,7 @@ const T={
   saved:'✓ సేవ్ అయింది',deleted:'తీసేశాం',askDel:'ఈ ఖర్చు తీసేయాలా?',yesDel:'అవును, తీసేయి',no:'వద్దు',empty:'ఇంకా ఏ ఖర్చూ రాయలేదు. కింద పెద్ద బటన్ నొక్కండి.',emptyCat:'ఈ పనికి ఇంకా ఖర్చు లేదు.',
   restored:n=>`${n} ఖర్చులు తిరిగి వచ్చాయి`,badFile:'ఈ ఫైల్ సరైన బ్యాకప్ కాదు',filterOf:c=>`${c} – ఖర్చులు`,all:'అన్ని ఖర్చులు',
   stOk:'✓ ఈ ఫోన్‌లో ఖర్చులు భద్రంగా దాచబడ్డాయి. అయినా నెలకి ఒకసారి బ్యాకప్ ఫైల్ వాట్సాప్‌కి పంపండి.',stMaybe:'ఖర్చులు ఈ ఫోన్‌లో దాచబడ్డాయి. నెలకి ఒకసారి బ్యాకప్ ఫైల్ వాట్సాప్‌కి పంపండి.',
-  waHead:'🏠 మన ఇల్లు – ఖర్చులు',waTotal:'మొత్తం',waRecent:'ఇటీవలి ఖర్చులు',photo:'📷 బిల్లు',lang:'English',setupMsg:'ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.',codeGo:'సరే',codeLbl:'కుటుంబ కోడ్',syncNow:'ఇప్పుడే ఆన్‌లైన్‌కి పంపు',sOk:'☁️ అన్ని ఖర్చులు ఆన్‌లైన్‌లో సేవ్ అయ్యాయి',sWait:n=>`⏳ ${n} ఖర్చులు ఇంటర్నెట్ వచ్చాక పంపుతుంది`,sBusy:'🔄 ఆన్‌లైన్‌కి పంపుతోంది…',sBad:'⚠️ కుటుంబ కోడ్ తప్పు – గణేష్‌ని అడగండి',sNo:'⚠️ కుటుంబ కోడ్ ఇంకా పెట్టలేదు',codeOk:'✓ కోడ్ సరైనది – ఆన్‌లైన్‌కి కలిపాం',balance:'చేతిలో మిగిలిన డబ్బు',received:'వచ్చిన డబ్బు',spent:'ఖర్చు',addSent:'పంపిన డబ్బు రాయండి',addSentSub:'ఇంటి కోసం పంపిన డబ్బు',how:'ఎలా పంపారు?',sentTitle:'పంపిన డబ్బు',newSent:'డబ్బు పంపారు',editSent:'పంపిన డబ్బు మార్చండి',toWhomSent:'ఎవరికి పంపారు? (అవసరమైతే)',toWhomSentPh:'ఉదా: అమ్మ, నాన్న',over:n=>`⚠️ పంపిన డబ్బు కంటే ${n} ఎక్కువ ఖర్చు అయింది`,senderOn:'✓ ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ ఉంది',senderOff:'ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ చూపించు',senderSub:'డబ్బు పంపే వారి ఫోన్‌లో మాత్రమే ఆన్ చేయండి',waRecv:'వచ్చిన డబ్బు',waBal:'మిగిలింది',sentWord:'💰 పంపిన డబ్బు',codeBad:'ఈ కోడ్ సరైనది కాదు',noNet:'ఇంటర్నెట్ లేదు – కోడ్ తర్వాత సరిచూస్తాం',last:d=>`చివరిసారి: ${d}`,photoLoading:'ఫోటో వస్తోంది…'},
+  waHead:'🏠 మన ఇల్లు – ఖర్చులు',waTotal:'మొత్తం',waRecent:'ఇటీవలి ఖర్చులు',photo:'📷 బిల్లు',lang:'English',setupMsg:'ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.',codeGo:'సరే',codeLbl:'కుటుంబ కోడ్',syncNow:'ఇప్పుడే ఆన్‌లైన్‌కి పంపు',sOk:'☁️ అన్ని ఖర్చులు ఆన్‌లైన్‌లో సేవ్ అయ్యాయి',sWait:n=>`⏳ ${n} ఖర్చులు ఇంటర్నెట్ వచ్చాక పంపుతుంది`,sBusy:'🔄 ఆన్‌లైన్‌కి పంపుతోంది…',sBad:'⚠️ మళ్ళీ లోపలికి వెళ్ళాలి – ఇక్కడ నొక్కండి',sNo:'⚠️ ఇంకా లోపలికి వెళ్ళలేదు',codeOk:'✓ కోడ్ సరైనది – ఆన్‌లైన్‌కి కలిపాం',balance:'చేతిలో మిగిలిన డబ్బు',switchSub:'వేరే వ్యక్తిగా లోపలికి వెళ్ళడానికి',loggedAs:n=>`${n} గారు లోపల ఉన్నారు · మార్చండి`,pinQ:n=>`${n} గారి 6 అంకెల PIN రాయండి`,pinGo:'లోపలికి వెళ్ళు',pinBack:'← వెనక్కి',badPin:'PIN తప్పు. మళ్ళీ రాయండి.',locked:'చాలా సార్లు తప్పు PIN. 15 నిమిషాలు ఆగి మళ్ళీ ప్రయత్నించండి.',pinOffline:'ఇంటర్నెట్ లేదు. ఇంటర్నెట్ ఆన్ చేసి మళ్ళీ ప్రయత్నించండి.',received:'వచ్చిన డబ్బు',spent:'ఖర్చు',addSent:'పంపిన డబ్బు రాయండి',addSentSub:'ఇంటి కోసం పంపిన డబ్బు',how:'ఎలా పంపారు?',sentTitle:'పంపిన డబ్బు',newSent:'డబ్బు పంపారు',editSent:'పంపిన డబ్బు మార్చండి',toWhomSent:'ఎవరికి పంపారు? (అవసరమైతే)',toWhomSentPh:'ఉదా: అమ్మ, నాన్న',over:n=>`⚠️ పంపిన డబ్బు కంటే ${n} ఎక్కువ ఖర్చు అయింది`,senderOn:'✓ ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ ఉంది',senderOff:'ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ చూపించు',senderSub:'డబ్బు పంపే వారి ఫోన్‌లో మాత్రమే ఆన్ చేయండి',waRecv:'వచ్చిన డబ్బు',waBal:'మిగిలింది',sentWord:'💰 పంపిన డబ్బు',codeBad:'ఈ కోడ్ సరైనది కాదు',noNet:'ఇంటర్నెట్ లేదు – కోడ్ తర్వాత సరిచూస్తాం',last:d=>`చివరిసారి: ${d}`,photoLoading:'ఫోటో వస్తోంది…'},
  en:{title:'House Expenses',total:'Total spent so far',month:'Spent this month',count:'Expenses',byCat:'Spent on what',recent:'Recent expenses',showAll:'✕ Show all',more:'Show more',add:'Add expense',
   newExp:'New expense',editExp:'Change expense',howMuch:'How much? (rupees)',amtErr:'Please write the amount',forWhat:'For what?',catErr:'Please choose one',when:'When?',today:'Today',yesterday:'Yesterday',
   toWhom:'Paid to (optional)',toWhomPh:'e.g. Mason Ramu, cement shop',details:'Details (optional)',detailsPh:'e.g. 50 bags of cement',micTip:'🎤 You can also tap the mic on the keyboard and speak.',
@@ -220,7 +247,7 @@ const T={
   saved:'✓ Saved',deleted:'Deleted',askDel:'Delete this expense?',yesDel:'Yes, delete',no:'No',empty:'No expenses yet. Tap the big button below.',emptyCat:'Nothing spent on this yet.',
   restored:n=>`${n} expenses restored`,badFile:'This file is not a valid backup',filterOf:c=>`${c} – expenses`,all:'All expenses',
   stOk:'✓ Expenses are kept safely on this phone. Still, send a backup file to WhatsApp once a month.',stMaybe:'Expenses are kept on this phone. Send a backup file to WhatsApp once a month.',
-  waHead:'🏠 Our House – expenses',waTotal:'Total',waRecent:'Recent expenses',photo:'📷 bill',lang:'తెలుగు',setupMsg:'To keep expenses online, the family code is needed. Open the link Ganesh sent, or type the code here.',codeGo:'OK',codeLbl:'Family code',syncNow:'Send online now',sOk:'☁️ All expenses are saved online',sWait:n=>`⏳ ${n} expense(s) will be sent when internet is back`,sBusy:'🔄 Sending online…',sBad:'⚠️ Family code is wrong – ask Ganesh',sNo:'⚠️ Family code not set yet',codeOk:'✓ Code is correct – connected online',balance:'Money left in hand',received:'Money received',spent:'Spent',addSent:'Add money sent',addSentSub:'Money sent for the house',how:'How was it sent?',sentTitle:'Money sent',newSent:'Money sent',editSent:'Change money sent',toWhomSent:'Sent to (optional)',toWhomSentPh:'e.g. Amma, Nanna',over:n=>`⚠️ ${n} spent more than the money sent`,senderOn:'✓ "Money sent" button is on for this phone',senderOff:'Show the "Money sent" button on this phone',senderSub:'Turn on only on the phone of the person who sends money',waRecv:'Money received',waBal:'Left',sentWord:'💰 Money sent',codeBad:'This code is not correct',noNet:'No internet – the code will be checked later',last:d=>`Last sent: ${d}`,photoLoading:'Loading photo…'}
+  waHead:'🏠 Our House – expenses',waTotal:'Total',waRecent:'Recent expenses',photo:'📷 bill',lang:'తెలుగు',setupMsg:'To keep expenses online, the family code is needed. Open the link Ganesh sent, or type the code here.',codeGo:'OK',codeLbl:'Family code',syncNow:'Send online now',sOk:'☁️ All expenses are saved online',sWait:n=>`⏳ ${n} expense(s) will be sent when internet is back`,sBusy:'🔄 Sending online…',sBad:'⚠️ Please log in again – tap here',sNo:'⚠️ Not logged in yet',codeOk:'✓ Code is correct – connected online',balance:'Money left in hand',switchSub:'Log in as someone else',loggedAs:n=>`Logged in as ${n} · switch`,pinQ:n=>`${n}, enter your 6-digit PIN`,pinGo:'Log in',pinBack:'← Back',badPin:'Wrong PIN. Try again.',locked:'Too many wrong PINs. Wait 15 minutes and try again.',pinOffline:'No internet. Turn on the internet and try again.',received:'Money received',spent:'Spent',addSent:'Add money sent',addSentSub:'Money sent for the house',how:'How was it sent?',sentTitle:'Money sent',newSent:'Money sent',editSent:'Change money sent',toWhomSent:'Sent to (optional)',toWhomSentPh:'e.g. Amma, Nanna',over:n=>`⚠️ ${n} spent more than the money sent`,senderOn:'✓ "Money sent" button is on for this phone',senderOff:'Show the "Money sent" button on this phone',senderSub:'Turn on only on the phone of the person who sends money',waRecv:'Money received',waBal:'Left',sentWord:'💰 Money sent',codeBad:'This code is not correct',noNet:'No internet – the code will be checked later',last:d=>`Last sent: ${d}`,photoLoading:'Loading photo…'}
 };
 const CATS=[
  ['cement','🏗️','సిమెంట్','Cement'],['steel','🔩','ఇనుము / స్టీల్','Steel'],['bricks','🧱','ఇటుకలు','Bricks'],
@@ -254,7 +281,9 @@ async function persist(){ try{ if(navigator.storage&&navigator.storage.persist) 
 // ---------------- online (Supabase) ----------------
 const SB_URL='https://icdfuevumlovsfdlyurw.supabase.co', SB_KEY='sb_publishable_VHC-GZjURtkIYDakBUqSvQ_Qvtk_2DG';
 const ls={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}};
-let code=ls.get('kh-code')||'', syncState=code?'idle':'nocode', syncing=false;
+let code=ls.get('kh-code')||'', user=ls.get('kh-user')||'', syncState=(code&&user)?'idle':'nocode', syncing=false;
+const NAMES={ganesh:{te:'గణేష్',en:'Ganesh'},easwari:{te:'ఈశ్వరి',en:'Easwari'}};
+const nameOf=u=>(NAMES[u]||{})[lang]||u;
 class RpcError extends Error{constructor(status,msg){super(msg);this.status=status;}}
 async function rpc(fn,args){
   let r; try{ r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)}); }
@@ -285,24 +314,24 @@ async function sync(){
     }
     // pull what other phones (or this one before) saved
     const since=ls.get('kh-since')||'1970-01-01T00:00:00Z';
-    const got=await rpc('kh_list',{p_code:code,p_since:since})||[];
+    const got=await rpc('kh_list2',{p_code:code,p_since:since})||[];
     local=await allRows(); const byId=Object.fromEntries(local.map(r=>[r.id,r])); let max=0;
     for(const g of got){
       max=Math.max(max,Date.parse(g.updated_at)||0);
       const l=byId[g.id]; if(l&&l.sync!=='ok') continue;
       if(g.deleted){ if(l) await delRow(g.id); continue; }
-      await putRow({id:g.id,kind:g.kind==='sent'?'sent':'expense',amount:Number(g.amount),cat:g.cat,date:g.spent_on,paidTo:g.paid_to||'',note:g.note||'',created:Date.parse(g.created_at)||Date.now(),
+      await putRow({id:g.id,addedBy:g.added_by||'',kind:g.kind==='sent'?'sent':'expense',amount:Number(g.amount),cat:g.cat,date:g.spent_on,paidTo:g.paid_to||'',note:g.note||'',created:Date.parse(g.created_at)||Date.now(),
         hasPhoto:!!g.has_photo,photo:(g.has_photo&&l&&l.photo)?l.photo:null,photoSync:(g.has_photo&&l&&l.photo)?'ok':undefined,sync:'ok'});
     }
     if(max) ls.set('kh-since',new Date(max-10*60*1000).toISOString());   // 10-minute overlap so nothing is missed
     ls.set('kh-last',new Date().toISOString());
     syncState='idle';
-  }catch(e){ syncState=isBadCode(e)?'badcode':'offline'; }
+  }catch(e){ syncState=isBadCode(e)?'badcode':'offline'; if(syncState==='badcode'){ code=''; ls.set('kh-code',null); } }
+  if(syncState==='badcode') setTimeout(showWho,0);
   syncing=false; const all=await allRows(); pendingN=all.filter(r=>r.sync!=='ok').length; rows=all.filter(r=>!r.deleted); render(); renderSync();
 }
 function renderSync(){
   const bar=$('syncBar'), n=pendingCount();
-  $('setupCard').hidden=!!code;
   let cls='ok', txt=t('sOk');
   if(syncState==='nocode'){ cls='bad'; txt=t('sNo'); }
   else if(syncState==='badcode'){ cls='bad'; txt=t('sBad'); }
@@ -310,18 +339,30 @@ function renderSync(){
   else if(n>0){ cls='wait'; txt=t('sWait')(n); }
   bar.className='sync '+cls; bar.textContent=txt; bar.hidden=false;
   const l=ls.get('kh-last'); $('lastSync').textContent=l?t('last')(new Date(l).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})):'';
-  $('codeSet').value=code;
+  $('whoTxt').textContent=user?t('loggedAs')(nameOf(user)):'';
 }
 let pendingN=0; const pendingCount=()=>pendingN;
-async function setCode(c,from){
-  c=String(c||'').trim(); if(!c) return;
-  try{ if(!(await checkCode(c))){ toast(t('codeBad')); return false; } toast(t('codeOk')); }
-  catch(e){ if(e.status!==0){ toast(t('codeBad')); return false; } toast(t('noNet')); }
-  code=c; ls.set('kh-code',c); ls.set('kh-since',null); syncState='idle'; renderSync(); sync(); return true;
+// ---------------- who is using this phone ----------------
+let pickU='';
+function showWho(){ $('who').hidden=false; $('whoPick').hidden=false; $('whoPin').hidden=true; $('addBtn').hidden=true; $('form').hidden=true; $('settings').hidden=true; }
+function pick(u){ pickU=u; lang=u==='ganesh'?'en':'te'; ls.set('kh-lang',lang); applyLang();
+  $('pinQ').textContent=t('pinQ')(nameOf(u)); $('pinGo').textContent=t('pinGo'); $('pinBack').textContent=t('pinBack');
+  $('pinIn').value=''; $('pinErr').hidden=true; $('whoPick').hidden=true; $('whoPin').hidden=false; setTimeout(()=>$('pinIn').focus(),100); }
+let logging=false;
+async function doLogin(){
+  const pin=$('pinIn').value.replace(/\D/g,''); if(pin.length!==6||logging) return; logging=true; $('pinGo').disabled=true;
+  const err=k=>{ $('pinErr').textContent=t(k); $('pinErr').hidden=false; $('pinIn').value=''; $('pinIn').focus(); };
+  try{ const r=await rpc('kh_login',{p_user:pickU,p_pin:pin});
+    if(!r||r.error){ err(r&&r.error==='locked'?'locked':'badPin'); }
+    else { code=r.token; user=r.user; sender=r.role==='sender'; ls.set('kh-code',code); ls.set('kh-user',user); syncState='idle';
+      $('who').hidden=true; $('addBtn').hidden=false; render(); renderSync(); sync(); }
+  }catch(e){ err(e.status===0?'pinOffline':'badPin'); }
+  logging=false; $('pinGo').disabled=false;
 }
+function logout(){ code=''; user=''; sender=false; ls.set('kh-code',null); ls.set('kh-user',null); syncState='nocode'; history.back(); setTimeout(showWho,50); }
 
 // ---------------- state ----------------
-let rows=[], filter=null, limit=20, editing=null, photoBlob=null, photoURL=null, photoDirty=false, formKind='expense', sender=ls.get('kh-sender')==='1';
+let rows=[], filter=null, limit=20, editing=null, photoBlob=null, photoURL=null, photoDirty=false, formKind='expense', sender=(ls.get('kh-user')==='ganesh');
 
 function applyLang(){
   document.documentElement.lang=lang;
@@ -349,7 +390,7 @@ function render(){
   if(sent.length){ $('tLbl').textContent=t('balance'); $('tBig').textContent=(bal<0?'−':'')+rupee(Math.abs(bal)); $('tBig').classList.toggle('neg',bal<0); $('tMoney').hidden=false;
     $('tWarn').hidden=!(bal<0); if(bal<0) $('tWarn').textContent=t('over')(rupee(-bal)); }
   else { $('tLbl').textContent=t('total'); $('tBig').textContent=rupee(total); $('tBig').classList.remove('neg'); $('tMoney').hidden=true; $('tWarn').hidden=true; }
-  $('sentBtn').hidden=!sender; $('senderTxt').textContent=sender?t('senderOn'):t('senderOff');
+  $('sentBtn').hidden=!sender; 
   // by category
   const sums={}; exp.forEach(r=>sums[r.cat]=(sums[r.cat]||0)+r.amount);
   const order=Object.entries(sums).sort((a,b)=>b[1]-a[1]); const max=order.length?order[0][1]:1;
@@ -489,13 +530,14 @@ $('backupBtn').addEventListener('click',backup);
 $('csvBtn').addEventListener('click',csv);
 $('restoreBtn').addEventListener('click',()=>$('restoreIn').click());
 $('restoreIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0]; if(f) restore(f); e.target.value='';});
-$('codeGo').addEventListener('click',()=>setCode($('codeIn').value));
 $('sentBtn').addEventListener('click',()=>openForm(null,'sent'));
-function setSender(v){ sender=!!v; ls.set('kh-sender',sender?'1':null); render(); }
-$('senderToggle').addEventListener('click',()=>setSender(!sender));
-$('codeSave').addEventListener('click',()=>setCode($('codeSet').value));
+document.querySelectorAll('.person').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.user)));
+$('pinIn').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,6); $('pinErr').hidden=true; if(e.target.value.length===6) doLogin(); });
+$('pinGo').addEventListener('click',doLogin);
+$('pinBack').addEventListener('click',()=>{ $('whoPin').hidden=true; $('whoPick').hidden=false; });
+$('switchUser').addEventListener('click',logout);
 $('syncNow').addEventListener('click',()=>sync());
-$('syncBar').addEventListener('click',()=>{ if(syncState==='nocode'||syncState==='badcode') $('codeIn').focus(); else sync(); });
+$('syncBar').addEventListener('click',()=>{ if(syncState==='nocode'||syncState==='badcode') showWho(); else sync(); });
 window.addEventListener('online',()=>sync());
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') sync(); });
 setInterval(()=>{ if(document.visibilityState==='visible') sync(); },60000);
@@ -508,7 +550,8 @@ $('installBtn').addEventListener('click',async()=>{ if(!deferred) return; deferr
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;});
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 
-(()=>{ const m=location.hash.match(/[#&]c=([A-Za-z0-9-]{8,60})/); if(/[#&]s=1/.test(location.hash)) setSender(true); if(m){ history.replaceState(null,'',location.pathname); setCode(m[1]); } })();
+if(location.hash) history.replaceState(null,'',location.pathname);
+if(!code||!user) setTimeout(showWho,0);
 applyLang(); load().then(()=>sync()).catch(()=>{ const l=$('list'); l.textContent=''; const p=document.createElement('div'); p.className='empty'; p.textContent='⚠️ Storage not available'; l.append(p); });
 })();
 </script>
