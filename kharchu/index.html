@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#b5523b">
 <title>ఇంటి ఖర్చులు · House Expenses</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -116,6 +118,79 @@ html[lang="en"] body{font-family:system-ui,-apple-system,"Roboto","Segoe UI",Ari
 .setup .row{display:flex;gap:8px;flex-wrap:wrap}
 .setup input{flex:1;min-width:200px}
 .go{height:58px;border-radius:16px;border:0;background:var(--brand);color:#fff;font-weight:800;padding:0 20px}
+
+/* ================= Ganesh view: modern, compact ================= */
+body.g{--bg:#f4f5f7;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e6e8ec;--brand:#4f46e5;--soft:#eef2ff;--ok:#059669;--danger:#dc2626;--bar:#c7d2fe;
+  font:15px/1.5 "Inter",system-ui,-apple-system,"Roboto","Segoe UI",sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:-.005em;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0))}
+@media (prefers-color-scheme: dark){ body.g{--bg:#0b0f17;--card:#141a24;--ink:#e6e9ef;--muted:#94a3b8;--line:#222a36;--soft:#1e1b4b;--bar:#3730a3} }
+html[lang] body.g,html body.g{font-family:"Inter",system-ui,-apple-system,"Roboto","Segoe UI","Noto Sans Telugu",sans-serif}
+body.g .top{padding:16px 0 8px}
+body.g .top h1{font-size:20px;font-weight:700;letter-spacing:-.02em}
+body.g .lang,body.g .iconbtn{height:40px;min-width:40px;border-radius:999px;font-size:13px;font-weight:600;padding:0 14px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+body.g .iconbtn{font-size:17px;padding:0}
+body.g .card{border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+body.g .total{background:radial-gradient(120% 140% at 0% 0%,#312e81 0%,#111827 55%,#0b1220 100%);color:#fff;box-shadow:0 10px 30px rgba(17,24,39,.25);padding:20px}
+body.g .total .lbl{font-size:13px;font-weight:500;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+body.g .total .amt{font-size:38px;font-weight:700;letter-spacing:-.03em;margin:2px 0 12px}
+body.g .total .amt.neg{color:#fca5a5}
+body.g .total .sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;opacity:1;margin-top:8px}
+body.g .total .sub>span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;display:block}
+body.g .total .sub b{display:block;font-size:17px;font-weight:600;margin-top:2px}
+body.g .total .warn{font-size:13px;font-weight:600;background:rgba(220,38,38,.18);border:1px solid rgba(252,165,165,.25)}
+body.g .qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+body.g .qa button{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+body.g .qa .pri{background:var(--brand);border-color:var(--brand);color:#fff}
+body.g .qa .grn{color:var(--ok)}
+body.g .sentbtn{display:none!important}
+body.g .sync{font-size:13px;font-weight:500;padding:8px 12px;border-radius:12px;margin:8px 0}
+body.g h2{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 2px 8px}
+body.g .cats,body.g .list{gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+body.g .crow,body.g .item{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:12px 14px;background:transparent;grid-template-columns:36px 1fr auto;gap:12px}
+body.g .crow:last-child,body.g .item:last-child{border-bottom:0}
+body.g .crow .e,body.g .item .e{font-size:17px;width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
+body.g .crow .n,body.g .item .t{font-size:14px;font-weight:600}
+body.g .crow .bar{height:5px;margin-top:6px;background:var(--bar)}
+body.g .crow .v,body.g .item .v{font-size:15px;font-weight:600}
+body.g .crow.sent .e,body.g .item.sent .e{background:#d1fae5}
+body.g .item.sent{background:transparent}
+body.g .item .m{font-size:12.5px}
+body.g .item .ph{font-size:12px}
+body.g .empty{font-size:14px;padding:22px}
+body.g .more{height:46px;border-radius:12px;font-size:14px;font-weight:600}
+body.g .filterbar .chip{height:36px;border-radius:999px;font-size:13px;padding:0 14px}
+body.g .fab{left:auto;right:max(18px,env(safe-area-inset-right,0));width:60px;height:60px;border-radius:20px;background:var(--brand);box-shadow:0 10px 24px rgba(79,70,229,.4);font-size:0}
+body.g .fab span.plus{font-size:32px;margin:0}
+body.g .fab span:not(.plus){display:none}
+/* forms + settings */
+body.g .sheet{padding-bottom:calc(96px + env(safe-area-inset-bottom,0))}
+body.g label.q{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 2px 8px}
+body.g .amountbox{border-width:1px;border-color:var(--line);border-radius:14px;background:var(--card)}
+body.g .amountbox:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+body.g .amountbox span{font-size:24px;color:var(--muted);font-weight:600}
+body.g .amountbox input{font-size:30px;font-weight:700;letter-spacing:-.02em;padding:10px 6px}
+body.g .grid{grid-template-columns:repeat(4,1fr);gap:8px}
+body.g .grid.g2{grid-template-columns:repeat(4,1fr)}
+body.g .tile{min-height:74px;border-width:1px;border-radius:12px;font-size:11.5px;font-weight:600;padding:8px 2px}
+body.g .tile .e{font-size:22px}
+body.g .tile[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--brand);border-color:var(--brand)}
+body.g .field{font-size:15px;min-height:46px;border-radius:12px;padding:11px 12px}
+body.g .field:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+body.g .chip{height:40px;border-width:1px;border-radius:999px;font-size:13px;font-weight:600;padding:0 14px}
+body.g .chip[aria-pressed="true"]{border-color:var(--brand);color:var(--brand)}
+body.g .note{font-size:12.5px}
+body.g .photo img{width:84px;height:84px;border-radius:12px}
+body.g .btnrow{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0))}
+body.g .big{height:52px;border-radius:14px;font-size:16px;font-weight:600}
+body.g .save{background:var(--brand)}
+body.g .del{height:48px;border-width:1px;border-radius:12px;font-size:14px;font-weight:600}
+body.g .setbtn{min-height:56px;border-radius:14px;font-size:15px;font-weight:600;padding:10px 14px}
+body.g .setbtn .e{font-size:20px}
+body.g .setbtn small{font-size:12.5px}
+body.g .err{font-size:13px}
+body.g .toast{font-size:14px;font-weight:600;border-radius:12px;bottom:calc(92px + env(safe-area-inset-bottom,0))}
+body.g .modal .box{border-radius:18px}
+body.g .modal p{font-size:16px}
 </style>
 </head>
 <body>
@@ -135,6 +210,7 @@ html[lang="en"] body{font-family:system-ui,-apple-system,"Roboto","Segoe UI",Ari
     <div class="sub"><span><span data-t="month">ఈ నెల ఖర్చు</span>: <b id="tMonth">₹0</b></span><span><span data-t="count">ఎన్ని ఖర్చులు</span>: <b id="tCount">0</b></span></div>
     <div class="warn" id="tWarn" hidden></div>
   </section>
+  <div class="qa" id="qa" hidden><button class="pri" type="button" id="qaExp">＋ <span data-t="qaExp">Expense</span></button><button class="grn" type="button" id="qaSent">↗ <span data-t="qaSent">Money sent</span></button></div>
   <button class="setbtn sentbtn" id="sentBtn" type="button" hidden><span class="e">💰</span><span><span data-t="addSent">పంపిన డబ్బు రాయండి</span><small data-t="addSentSub">ఇంటి కోసం పంపిన డబ్బు</small></span></button>
   <button class="sync" id="syncBar" type="button" hidden></button>
   <button class="setbtn" id="installBtn" type="button" hidden><span class="e">📲</span><span><span data-t="install">ఫోన్‌లో యాప్‌గా పెట్టు</span><small data-t="installSub">హోమ్ స్క్రీన్‌పై ఐకాన్ వస్తుంది</small></span></button>
@@ -236,7 +312,7 @@ const T={
   saved:'✓ సేవ్ అయింది',deleted:'తీసేశాం',askDel:'ఈ ఖర్చు తీసేయాలా?',yesDel:'అవును, తీసేయి',no:'వద్దు',empty:'ఇంకా ఏ ఖర్చూ రాయలేదు. కింద పెద్ద బటన్ నొక్కండి.',emptyCat:'ఈ పనికి ఇంకా ఖర్చు లేదు.',
   restored:n=>`${n} ఖర్చులు తిరిగి వచ్చాయి`,badFile:'ఈ ఫైల్ సరైన బ్యాకప్ కాదు',filterOf:c=>`${c} – ఖర్చులు`,all:'అన్ని ఖర్చులు',
   stOk:'✓ ఈ ఫోన్‌లో ఖర్చులు భద్రంగా దాచబడ్డాయి. అయినా నెలకి ఒకసారి బ్యాకప్ ఫైల్ వాట్సాప్‌కి పంపండి.',stMaybe:'ఖర్చులు ఈ ఫోన్‌లో దాచబడ్డాయి. నెలకి ఒకసారి బ్యాకప్ ఫైల్ వాట్సాప్‌కి పంపండి.',
-  waHead:'🏠 మన ఇల్లు – ఖర్చులు',waTotal:'మొత్తం',waRecent:'ఇటీవలి ఖర్చులు',photo:'📷 బిల్లు',lang:'English',setupMsg:'ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.',codeGo:'సరే',codeLbl:'కుటుంబ కోడ్',syncNow:'ఇప్పుడే ఆన్‌లైన్‌కి పంపు',sOk:'☁️ అన్ని ఖర్చులు ఆన్‌లైన్‌లో సేవ్ అయ్యాయి',sWait:n=>`⏳ ${n} ఖర్చులు ఇంటర్నెట్ వచ్చాక పంపుతుంది`,sBusy:'🔄 ఆన్‌లైన్‌కి పంపుతోంది…',sBad:'⚠️ మళ్ళీ లోపలికి వెళ్ళాలి – ఇక్కడ నొక్కండి',sNo:'⚠️ ఇంకా లోపలికి వెళ్ళలేదు',codeOk:'✓ కోడ్ సరైనది – ఆన్‌లైన్‌కి కలిపాం',balance:'చేతిలో మిగిలిన డబ్బు',switchSub:'వేరే వ్యక్తిగా లోపలికి వెళ్ళడానికి',loggedAs:n=>`${n} గారు లోపల ఉన్నారు · మార్చండి`,pinQ:n=>`${n} గారి 6 అంకెల PIN రాయండి`,pinGo:'లోపలికి వెళ్ళు',pinBack:'← వెనక్కి',badPin:'PIN తప్పు. మళ్ళీ రాయండి.',locked:'చాలా సార్లు తప్పు PIN. 15 నిమిషాలు ఆగి మళ్ళీ ప్రయత్నించండి.',pinOffline:'ఇంటర్నెట్ లేదు. ఇంటర్నెట్ ఆన్ చేసి మళ్ళీ ప్రయత్నించండి.',received:'వచ్చిన డబ్బు',spent:'ఖర్చు',addSent:'పంపిన డబ్బు రాయండి',addSentSub:'ఇంటి కోసం పంపిన డబ్బు',how:'ఎలా పంపారు?',sentTitle:'పంపిన డబ్బు',newSent:'డబ్బు పంపారు',editSent:'పంపిన డబ్బు మార్చండి',toWhomSent:'ఎవరికి పంపారు? (అవసరమైతే)',toWhomSentPh:'ఉదా: అమ్మ, నాన్న',over:n=>`⚠️ పంపిన డబ్బు కంటే ${n} ఎక్కువ ఖర్చు అయింది`,senderOn:'✓ ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ ఉంది',senderOff:'ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ చూపించు',senderSub:'డబ్బు పంపే వారి ఫోన్‌లో మాత్రమే ఆన్ చేయండి',waRecv:'వచ్చిన డబ్బు',waBal:'మిగిలింది',sentWord:'💰 పంపిన డబ్బు',codeBad:'ఈ కోడ్ సరైనది కాదు',noNet:'ఇంటర్నెట్ లేదు – కోడ్ తర్వాత సరిచూస్తాం',last:d=>`చివరిసారి: ${d}`,photoLoading:'ఫోటో వస్తోంది…'},
+  waHead:'🏠 మన ఇల్లు – ఖర్చులు',waTotal:'మొత్తం',waRecent:'ఇటీవలి ఖర్చులు',photo:'📷 బిల్లు',lang:'English',setupMsg:'ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.',codeGo:'సరే',codeLbl:'కుటుంబ కోడ్',syncNow:'ఇప్పుడే ఆన్‌లైన్‌కి పంపు',sOk:'☁️ అన్ని ఖర్చులు ఆన్‌లైన్‌లో సేవ్ అయ్యాయి',sWait:n=>`⏳ ${n} ఖర్చులు ఇంటర్నెట్ వచ్చాక పంపుతుంది`,sBusy:'🔄 ఆన్‌లైన్‌కి పంపుతోంది…',sBad:'⚠️ మళ్ళీ లోపలికి వెళ్ళాలి – ఇక్కడ నొక్కండి',sNo:'⚠️ ఇంకా లోపలికి వెళ్ళలేదు',codeOk:'✓ కోడ్ సరైనది – ఆన్‌లైన్‌కి కలిపాం',balance:'చేతిలో మిగిలిన డబ్బు',qaExp:'ఖర్చు',qaSent:'పంపిన డబ్బు',switchSub:'వేరే వ్యక్తిగా లోపలికి వెళ్ళడానికి',loggedAs:n=>`${n} గారు లోపల ఉన్నారు · మార్చండి`,pinQ:n=>`${n} గారి 6 అంకెల PIN రాయండి`,pinGo:'లోపలికి వెళ్ళు',pinBack:'← వెనక్కి',badPin:'PIN తప్పు. మళ్ళీ రాయండి.',locked:'చాలా సార్లు తప్పు PIN. 15 నిమిషాలు ఆగి మళ్ళీ ప్రయత్నించండి.',pinOffline:'ఇంటర్నెట్ లేదు. ఇంటర్నెట్ ఆన్ చేసి మళ్ళీ ప్రయత్నించండి.',received:'వచ్చిన డబ్బు',spent:'ఖర్చు',addSent:'పంపిన డబ్బు రాయండి',addSentSub:'ఇంటి కోసం పంపిన డబ్బు',how:'ఎలా పంపారు?',sentTitle:'పంపిన డబ్బు',newSent:'డబ్బు పంపారు',editSent:'పంపిన డబ్బు మార్చండి',toWhomSent:'ఎవరికి పంపారు? (అవసరమైతే)',toWhomSentPh:'ఉదా: అమ్మ, నాన్న',over:n=>`⚠️ పంపిన డబ్బు కంటే ${n} ఎక్కువ ఖర్చు అయింది`,senderOn:'✓ ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ ఉంది',senderOff:'ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ చూపించు',senderSub:'డబ్బు పంపే వారి ఫోన్‌లో మాత్రమే ఆన్ చేయండి',waRecv:'వచ్చిన డబ్బు',waBal:'మిగిలింది',sentWord:'💰 పంపిన డబ్బు',codeBad:'ఈ కోడ్ సరైనది కాదు',noNet:'ఇంటర్నెట్ లేదు – కోడ్ తర్వాత సరిచూస్తాం',last:d=>`చివరిసారి: ${d}`,photoLoading:'ఫోటో వస్తోంది…'},
  en:{title:'House Expenses',total:'Total spent so far',month:'Spent this month',count:'Expenses',byCat:'Spent on what',recent:'Recent expenses',showAll:'✕ Show all',more:'Show more',add:'Add expense',
   newExp:'New expense',editExp:'Change expense',howMuch:'How much? (rupees)',amtErr:'Please write the amount',forWhat:'For what?',catErr:'Please choose one',when:'When?',today:'Today',yesterday:'Yesterday',
   toWhom:'Paid to (optional)',toWhomPh:'e.g. Mason Ramu, cement shop',details:'Details (optional)',detailsPh:'e.g. 50 bags of cement',micTip:'🎤 You can also tap the mic on the keyboard and speak.',
@@ -247,7 +323,7 @@ const T={
   saved:'✓ Saved',deleted:'Deleted',askDel:'Delete this expense?',yesDel:'Yes, delete',no:'No',empty:'No expenses yet. Tap the big button below.',emptyCat:'Nothing spent on this yet.',
   restored:n=>`${n} expenses restored`,badFile:'This file is not a valid backup',filterOf:c=>`${c} – expenses`,all:'All expenses',
   stOk:'✓ Expenses are kept safely on this phone. Still, send a backup file to WhatsApp once a month.',stMaybe:'Expenses are kept on this phone. Send a backup file to WhatsApp once a month.',
-  waHead:'🏠 Our House – expenses',waTotal:'Total',waRecent:'Recent expenses',photo:'📷 bill',lang:'తెలుగు',setupMsg:'To keep expenses online, the family code is needed. Open the link Ganesh sent, or type the code here.',codeGo:'OK',codeLbl:'Family code',syncNow:'Send online now',sOk:'☁️ All expenses are saved online',sWait:n=>`⏳ ${n} expense(s) will be sent when internet is back`,sBusy:'🔄 Sending online…',sBad:'⚠️ Please log in again – tap here',sNo:'⚠️ Not logged in yet',codeOk:'✓ Code is correct – connected online',balance:'Money left in hand',switchSub:'Log in as someone else',loggedAs:n=>`Logged in as ${n} · switch`,pinQ:n=>`${n}, enter your 6-digit PIN`,pinGo:'Log in',pinBack:'← Back',badPin:'Wrong PIN. Try again.',locked:'Too many wrong PINs. Wait 15 minutes and try again.',pinOffline:'No internet. Turn on the internet and try again.',received:'Money received',spent:'Spent',addSent:'Add money sent',addSentSub:'Money sent for the house',how:'How was it sent?',sentTitle:'Money sent',newSent:'Money sent',editSent:'Change money sent',toWhomSent:'Sent to (optional)',toWhomSentPh:'e.g. Amma, Nanna',over:n=>`⚠️ ${n} spent more than the money sent`,senderOn:'✓ "Money sent" button is on for this phone',senderOff:'Show the "Money sent" button on this phone',senderSub:'Turn on only on the phone of the person who sends money',waRecv:'Money received',waBal:'Left',sentWord:'💰 Money sent',codeBad:'This code is not correct',noNet:'No internet – the code will be checked later',last:d=>`Last sent: ${d}`,photoLoading:'Loading photo…'}
+  waHead:'🏠 Our House – expenses',waTotal:'Total',waRecent:'Recent expenses',photo:'📷 bill',lang:'తెలుగు',setupMsg:'To keep expenses online, the family code is needed. Open the link Ganesh sent, or type the code here.',codeGo:'OK',codeLbl:'Family code',syncNow:'Send online now',sOk:'☁️ All expenses are saved online',sWait:n=>`⏳ ${n} expense(s) will be sent when internet is back`,sBusy:'🔄 Sending online…',sBad:'⚠️ Please log in again – tap here',sNo:'⚠️ Not logged in yet',codeOk:'✓ Code is correct – connected online',balance:'Money left in hand',qaExp:'Expense',qaSent:'Money sent',switchSub:'Log in as someone else',loggedAs:n=>`Logged in as ${n} · switch`,pinQ:n=>`${n}, enter your 6-digit PIN`,pinGo:'Log in',pinBack:'← Back',badPin:'Wrong PIN. Try again.',locked:'Too many wrong PINs. Wait 15 minutes and try again.',pinOffline:'No internet. Turn on the internet and try again.',received:'Money received',spent:'Spent',addSent:'Add money sent',addSentSub:'Money sent for the house',how:'How was it sent?',sentTitle:'Money sent',newSent:'Money sent',editSent:'Change money sent',toWhomSent:'Sent to (optional)',toWhomSentPh:'e.g. Amma, Nanna',over:n=>`⚠️ ${n} spent more than the money sent`,senderOn:'✓ "Money sent" button is on for this phone',senderOff:'Show the "Money sent" button on this phone',senderSub:'Turn on only on the phone of the person who sends money',waRecv:'Money received',waBal:'Left',sentWord:'💰 Money sent',codeBad:'This code is not correct',noNet:'No internet – the code will be checked later',last:d=>`Last sent: ${d}`,photoLoading:'Loading photo…'}
 };
 const CATS=[
  ['cement','🏗️','సిమెంట్','Cement'],['steel','🔩','ఇనుము / స్టీల్','Steel'],['bricks','🧱','ఇటుకలు','Bricks'],
@@ -359,7 +435,7 @@ async function doLogin(){
   }catch(e){ err(e.status===0?'pinOffline':'badPin'); }
   logging=false; $('pinGo').disabled=false;
 }
-function logout(){ code=''; user=''; sender=false; ls.set('kh-code',null); ls.set('kh-user',null); syncState='nocode'; history.back(); setTimeout(showWho,50); }
+function logout(){ document.body.classList.remove('g'); code=''; user=''; sender=false; ls.set('kh-code',null); ls.set('kh-user',null); syncState='nocode'; history.back(); setTimeout(showWho,50); }
 
 // ---------------- state ----------------
 let rows=[], filter=null, limit=20, editing=null, photoBlob=null, photoURL=null, photoDirty=false, formKind='expense', sender=(ls.get('kh-user')==='ganesh');
@@ -390,7 +466,7 @@ function render(){
   if(sent.length){ $('tLbl').textContent=t('balance'); $('tBig').textContent=(bal<0?'−':'')+rupee(Math.abs(bal)); $('tBig').classList.toggle('neg',bal<0); $('tMoney').hidden=false;
     $('tWarn').hidden=!(bal<0); if(bal<0) $('tWarn').textContent=t('over')(rupee(-bal)); }
   else { $('tLbl').textContent=t('total'); $('tBig').textContent=rupee(total); $('tBig').classList.remove('neg'); $('tMoney').hidden=true; $('tWarn').hidden=true; }
-  $('sentBtn').hidden=!sender; 
+  document.body.classList.toggle('g',user==='ganesh'); $('qa').hidden=!sender; $('sentBtn').hidden=!sender; 
   // by category
   const sums={}; exp.forEach(r=>sums[r.cat]=(sums[r.cat]||0)+r.amount);
   const order=Object.entries(sums).sort((a,b)=>b[1]-a[1]); const max=order.length?order[0][1]:1;
@@ -531,6 +607,8 @@ $('csvBtn').addEventListener('click',csv);
 $('restoreBtn').addEventListener('click',()=>$('restoreIn').click());
 $('restoreIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0]; if(f) restore(f); e.target.value='';});
 $('sentBtn').addEventListener('click',()=>openForm(null,'sent'));
+$('qaSent').addEventListener('click',()=>openForm(null,'sent'));
+$('qaExp').addEventListener('click',()=>openForm(null));
 document.querySelectorAll('.person').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.user)));
 $('pinIn').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,6); $('pinErr').hidden=true; if(e.target.value.length===6) doLogin(); });
 $('pinGo').addEventListener('click',doLogin);
