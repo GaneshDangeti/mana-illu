@@ -87,6 +87,13 @@ textarea.field{min-height:84px;resize:vertical}
 .note{color:var(--muted);font-size:16px;margin:6px 4px}
 .filterbar{display:flex;align-items:center;gap:10px;margin:8px 0}
 .filterbar .chip{flex:none}
+.total .amt.neg{color:#ffd7cf}
+.total .warn{background:rgba(0,0,0,.18);border-radius:12px;padding:6px 10px;margin-top:8px;font-weight:700;font-size:16px}
+.sentbtn{border:2px solid var(--ok);color:var(--ok)}
+.item.sent{border-color:#9ccc9f;background:color-mix(in srgb,var(--card) 88%,#2e7d32)}
+.item.sent .v{color:var(--ok)}
+.crow.sent .v{color:var(--ok)} .crow.sent .bar{background:#9ccc9f}
+.grid.g2{grid-template-columns:repeat(2,1fr)}
 .sync{display:flex;align-items:center;gap:10px;border-radius:16px;padding:10px 14px;margin:10px 0;font-size:17px;font-weight:700;border:1px solid var(--line);background:var(--card);width:100%;text-align:left}
 .sync.ok{color:var(--ok)} .sync.wait{color:#a15c00} .sync.bad{color:var(--danger);border-color:var(--danger)}
 .setup{border:2px solid var(--brand)}
@@ -107,10 +114,13 @@ textarea.field{min-height:84px;resize:vertical}
 
 <main id="home">
   <section class="card total">
-    <div class="lbl" data-t="total">ఇప్పటి వరకు మొత్తం ఖర్చు</div>
-    <div class="amt" id="tTotal">₹0</div>
-    <div class="sub"><span><span data-t="month">ఈ నెల</span>: <b id="tMonth">₹0</b></span><span><span data-t="count">ఎన్ని</span>: <b id="tCount">0</b></span></div>
+    <div class="lbl" id="tLbl">ఇప్పటి వరకు మొత్తం ఖర్చు</div>
+    <div class="amt" id="tBig">₹0</div>
+    <div class="sub" id="tMoney" hidden><span>💰 <span data-t="received">వచ్చిన డబ్బు</span>: <b id="tRecv">₹0</b></span><span>🧾 <span data-t="spent">ఖర్చు</span>: <b id="tTotal">₹0</b></span></div>
+    <div class="sub"><span><span data-t="month">ఈ నెల ఖర్చు</span>: <b id="tMonth">₹0</b></span><span><span data-t="count">ఎన్ని ఖర్చులు</span>: <b id="tCount">0</b></span></div>
+    <div class="warn" id="tWarn" hidden></div>
   </section>
+  <button class="setbtn sentbtn" id="sentBtn" type="button" hidden><span class="e">💰</span><span><span data-t="addSent">పంపిన డబ్బు రాయండి</span><small data-t="addSentSub">ఇంటి కోసం పంపిన డబ్బు</small></span></button>
   <button class="sync" id="syncBar" type="button" hidden></button>
   <section class="card setup" id="setupCard" hidden>
     <p data-t="setupMsg">ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.</p>
@@ -133,16 +143,18 @@ textarea.field{min-height:84px;resize:vertical}
   <label class="q" for="amt" data-t="howMuch">ఎంత? (రూపాయలు)</label>
   <div class="amountbox"><span>₹</span><input id="amt" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0"></div>
   <div class="err" id="amtErr" hidden data-t="amtErr">ఎంత డబ్బు అనేది రాయండి</div>
-  <label class="q" data-t="forWhat">దేనికి?</label>
+  <div id="expPart"><label class="q" data-t="forWhat">దేనికి?</label>
   <div class="grid" id="catGrid"></div>
-  <div class="err" id="catErr" hidden data-t="catErr">దేనికి అనేది ఒకటి ఎంచుకోండి</div>
+  <div class="err" id="catErr" hidden data-t="catErr">దేనికి అనేది ఒకటి ఎంచుకోండి</div></div>
+  <div id="sentPart" hidden><label class="q" data-t="how">ఎలా పంపారు?</label>
+  <div class="grid g2" id="methodGrid"></div></div>
   <label class="q" data-t="when">ఎప్పుడు?</label>
   <div class="daterow">
     <button class="chip" type="button" id="dToday" data-t="today">ఈరోజు</button>
     <button class="chip" type="button" id="dYest" data-t="yesterday">నిన్న</button>
     <input class="field" type="date" id="date">
   </div>
-  <label class="q" for="paid" data-t="toWhom">ఎవరికి ఇచ్చారు? (అవసరమైతే)</label>
+  <label class="q" for="paid" id="paidLbl" data-t="toWhom">ఎవరికి ఇచ్చారు? (అవసరమైతే)</label>
   <input class="field" id="paid" autocomplete="off" data-ph="toWhomPh" placeholder="ఉదా: మేస్త్రి రాము, సిమెంట్ షాప్">
   <label class="q" for="note" data-t="details">వివరాలు (అవసరమైతే)</label>
   <textarea class="field" id="note" data-ph="detailsPh" placeholder="ఉదా: 50 బస్తాలు సిమెంట్"></textarea>
@@ -169,6 +181,7 @@ textarea.field{min-height:84px;resize:vertical}
   <input class="field" id="waNum" inputmode="tel" autocomplete="off" placeholder="91XXXXXXXXXX">
   <p class="note" data-t="waNumTip">ఖాళీగా వదిలితే, ఎవరికి పంపాలో వాట్సాప్ అడుగుతుంది.</p>
   <button class="setbtn" id="syncNow" type="button"><span class="e">☁️</span><span><span data-t="syncNow">ఇప్పుడే ఆన్‌లైన్‌కి పంపు</span><small id="lastSync"></small></span></button>
+  <button class="setbtn" id="senderToggle" type="button"><span class="e">💰</span><span><span id="senderTxt"></span><small data-t="senderSub">డబ్బు పంపే వారి ఫోన్‌లో మాత్రమే ఆన్ చేయండి</small></span></button>
   <label class="q" for="codeSet" data-t="codeLbl">కుటుంబ కోడ్</label>
   <div class="setup" style="border:0"><div class="row"><input class="field" id="codeSet" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="illu-xxxxx-xxxxx-xxxxx-xxxxx"><button class="go" id="codeSave" type="button" data-t="codeGo">సరే</button></div></div>
   <button class="setbtn" id="backupBtn" type="button"><span class="e">💾</span><span><span data-t="backup">పూర్తి బ్యాకప్ ఫైల్</span><small data-t="backupSub">ఫోటోలతో సహా అన్నీ – వాట్సాప్ / డ్రైవ్‌కి పంపి దాచుకోండి</small></span></button>
@@ -186,7 +199,7 @@ textarea.field{min-height:84px;resize:vertical}
 'use strict';
 // ---------------- words ----------------
 const T={
- te:{title:'ఇంటి ఖర్చులు',total:'ఇప్పటి వరకు మొత్తం ఖర్చు',month:'ఈ నెల',count:'ఎన్ని',byCat:'ఏ పనికి ఎంత',recent:'ఇటీవలి ఖర్చులు',showAll:'✕ అన్నీ చూపించు',more:'ఇంకా చూపించు',add:'ఖర్చు రాయండి',
+ te:{title:'ఇంటి ఖర్చులు',total:'ఇప్పటి వరకు మొత్తం ఖర్చు',month:'ఈ నెల ఖర్చు',count:'ఎన్ని ఖర్చులు',byCat:'ఏ పనికి ఎంత',recent:'ఇటీవలి ఖర్చులు',showAll:'✕ అన్నీ చూపించు',more:'ఇంకా చూపించు',add:'ఖర్చు రాయండి',
   newExp:'కొత్త ఖర్చు',editExp:'ఖర్చు మార్చండి',howMuch:'ఎంత? (రూపాయలు)',amtErr:'ఎంత డబ్బు అనేది రాయండి',forWhat:'దేనికి?',catErr:'దేనికి అనేది ఒకటి ఎంచుకోండి',when:'ఎప్పుడు?',today:'ఈరోజు',yesterday:'నిన్న',
   toWhom:'ఎవరికి ఇచ్చారు? (అవసరమైతే)',toWhomPh:'ఉదా: మేస్త్రి రాము, సిమెంట్ షాప్',details:'వివరాలు (అవసరమైతే)',detailsPh:'ఉదా: 50 బస్తాలు సిమెంట్',micTip:'🎤 కీబోర్డ్‌పై మైక్ నొక్కి మాట్లాడినా రాసుకుంటుంది.',
   bill:'బిల్లు ఫోటో (అవసరమైతే)',takePhoto:'📷 ఫోటో తీయండి',removePhoto:'ఫోటో తీసేయి',delete:'🗑️ ఈ ఖర్చు తీసేయి',cancel:'వెనక్కి',save:'✓ సేవ్ చేయి',
@@ -196,8 +209,8 @@ const T={
   saved:'✓ సేవ్ అయింది',deleted:'తీసేశాం',askDel:'ఈ ఖర్చు తీసేయాలా?',yesDel:'అవును, తీసేయి',no:'వద్దు',empty:'ఇంకా ఏ ఖర్చూ రాయలేదు. కింద పెద్ద బటన్ నొక్కండి.',emptyCat:'ఈ పనికి ఇంకా ఖర్చు లేదు.',
   restored:n=>`${n} ఖర్చులు తిరిగి వచ్చాయి`,badFile:'ఈ ఫైల్ సరైన బ్యాకప్ కాదు',filterOf:c=>`${c} – ఖర్చులు`,all:'అన్ని ఖర్చులు',
   stOk:'✓ ఈ ఫోన్‌లో ఖర్చులు భద్రంగా దాచబడ్డాయి. అయినా నెలకి ఒకసారి బ్యాకప్ ఫైల్ వాట్సాప్‌కి పంపండి.',stMaybe:'ఖర్చులు ఈ ఫోన్‌లో దాచబడ్డాయి. నెలకి ఒకసారి బ్యాకప్ ఫైల్ వాట్సాప్‌కి పంపండి.',
-  waHead:'🏠 మన ఇల్లు – ఖర్చులు',waTotal:'మొత్తం',waRecent:'ఇటీవలి ఖర్చులు',photo:'📷 బిల్లు',lang:'English',setupMsg:'ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.',codeGo:'సరే',codeLbl:'కుటుంబ కోడ్',syncNow:'ఇప్పుడే ఆన్‌లైన్‌కి పంపు',sOk:'☁️ అన్ని ఖర్చులు ఆన్‌లైన్‌లో సేవ్ అయ్యాయి',sWait:n=>`⏳ ${n} ఖర్చులు ఇంటర్నెట్ వచ్చాక పంపుతుంది`,sBusy:'🔄 ఆన్‌లైన్‌కి పంపుతోంది…',sBad:'⚠️ కుటుంబ కోడ్ తప్పు – గణేష్‌ని అడగండి',sNo:'⚠️ కుటుంబ కోడ్ ఇంకా పెట్టలేదు',codeOk:'✓ కోడ్ సరైనది – ఆన్‌లైన్‌కి కలిపాం',codeBad:'ఈ కోడ్ సరైనది కాదు',noNet:'ఇంటర్నెట్ లేదు – కోడ్ తర్వాత సరిచూస్తాం',last:d=>`చివరిసారి: ${d}`,photoLoading:'ఫోటో వస్తోంది…'},
- en:{title:'House Expenses',total:'Total spent so far',month:'This month',count:'Entries',byCat:'Spent on what',recent:'Recent expenses',showAll:'✕ Show all',more:'Show more',add:'Add expense',
+  waHead:'🏠 మన ఇల్లు – ఖర్చులు',waTotal:'మొత్తం',waRecent:'ఇటీవలి ఖర్చులు',photo:'📷 బిల్లు',lang:'English',setupMsg:'ఖర్చులు ఆన్‌లైన్‌లో దాచాలంటే కుటుంబ కోడ్ కావాలి. గణేష్ పంపిన లింక్ తెరవండి, లేదా కోడ్ ఇక్కడ రాయండి.',codeGo:'సరే',codeLbl:'కుటుంబ కోడ్',syncNow:'ఇప్పుడే ఆన్‌లైన్‌కి పంపు',sOk:'☁️ అన్ని ఖర్చులు ఆన్‌లైన్‌లో సేవ్ అయ్యాయి',sWait:n=>`⏳ ${n} ఖర్చులు ఇంటర్నెట్ వచ్చాక పంపుతుంది`,sBusy:'🔄 ఆన్‌లైన్‌కి పంపుతోంది…',sBad:'⚠️ కుటుంబ కోడ్ తప్పు – గణేష్‌ని అడగండి',sNo:'⚠️ కుటుంబ కోడ్ ఇంకా పెట్టలేదు',codeOk:'✓ కోడ్ సరైనది – ఆన్‌లైన్‌కి కలిపాం',balance:'చేతిలో మిగిలిన డబ్బు',received:'వచ్చిన డబ్బు',spent:'ఖర్చు',addSent:'పంపిన డబ్బు రాయండి',addSentSub:'ఇంటి కోసం పంపిన డబ్బు',how:'ఎలా పంపారు?',sentTitle:'పంపిన డబ్బు',newSent:'డబ్బు పంపారు',editSent:'పంపిన డబ్బు మార్చండి',toWhomSent:'ఎవరికి పంపారు? (అవసరమైతే)',toWhomSentPh:'ఉదా: అమ్మ, నాన్న',over:n=>`⚠️ పంపిన డబ్బు కంటే ${n} ఎక్కువ ఖర్చు అయింది`,senderOn:'✓ ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ ఉంది',senderOff:'ఈ ఫోన్‌లో పంపిన డబ్బు బటన్ చూపించు',senderSub:'డబ్బు పంపే వారి ఫోన్‌లో మాత్రమే ఆన్ చేయండి',waRecv:'వచ్చిన డబ్బు',waBal:'మిగిలింది',sentWord:'💰 పంపిన డబ్బు',codeBad:'ఈ కోడ్ సరైనది కాదు',noNet:'ఇంటర్నెట్ లేదు – కోడ్ తర్వాత సరిచూస్తాం',last:d=>`చివరిసారి: ${d}`,photoLoading:'ఫోటో వస్తోంది…'},
+ en:{title:'House Expenses',total:'Total spent so far',month:'Spent this month',count:'Expenses',byCat:'Spent on what',recent:'Recent expenses',showAll:'✕ Show all',more:'Show more',add:'Add expense',
   newExp:'New expense',editExp:'Change expense',howMuch:'How much? (rupees)',amtErr:'Please write the amount',forWhat:'For what?',catErr:'Please choose one',when:'When?',today:'Today',yesterday:'Yesterday',
   toWhom:'Paid to (optional)',toWhomPh:'e.g. Mason Ramu, cement shop',details:'Details (optional)',detailsPh:'e.g. 50 bags of cement',micTip:'🎤 You can also tap the mic on the keyboard and speak.',
   bill:'Bill photo (optional)',takePhoto:'📷 Take photo',removePhoto:'Remove photo',delete:'🗑️ Delete this expense',cancel:'Back',save:'✓ Save',
@@ -207,7 +220,7 @@ const T={
   saved:'✓ Saved',deleted:'Deleted',askDel:'Delete this expense?',yesDel:'Yes, delete',no:'No',empty:'No expenses yet. Tap the big button below.',emptyCat:'Nothing spent on this yet.',
   restored:n=>`${n} expenses restored`,badFile:'This file is not a valid backup',filterOf:c=>`${c} – expenses`,all:'All expenses',
   stOk:'✓ Expenses are kept safely on this phone. Still, send a backup file to WhatsApp once a month.',stMaybe:'Expenses are kept on this phone. Send a backup file to WhatsApp once a month.',
-  waHead:'🏠 Our House – expenses',waTotal:'Total',waRecent:'Recent expenses',photo:'📷 bill',lang:'తెలుగు',setupMsg:'To keep expenses online, the family code is needed. Open the link Ganesh sent, or type the code here.',codeGo:'OK',codeLbl:'Family code',syncNow:'Send online now',sOk:'☁️ All expenses are saved online',sWait:n=>`⏳ ${n} expense(s) will be sent when internet is back`,sBusy:'🔄 Sending online…',sBad:'⚠️ Family code is wrong – ask Ganesh',sNo:'⚠️ Family code not set yet',codeOk:'✓ Code is correct – connected online',codeBad:'This code is not correct',noNet:'No internet – the code will be checked later',last:d=>`Last sent: ${d}`,photoLoading:'Loading photo…'}
+  waHead:'🏠 Our House – expenses',waTotal:'Total',waRecent:'Recent expenses',photo:'📷 bill',lang:'తెలుగు',setupMsg:'To keep expenses online, the family code is needed. Open the link Ganesh sent, or type the code here.',codeGo:'OK',codeLbl:'Family code',syncNow:'Send online now',sOk:'☁️ All expenses are saved online',sWait:n=>`⏳ ${n} expense(s) will be sent when internet is back`,sBusy:'🔄 Sending online…',sBad:'⚠️ Family code is wrong – ask Ganesh',sNo:'⚠️ Family code not set yet',codeOk:'✓ Code is correct – connected online',balance:'Money left in hand',received:'Money received',spent:'Spent',addSent:'Add money sent',addSentSub:'Money sent for the house',how:'How was it sent?',sentTitle:'Money sent',newSent:'Money sent',editSent:'Change money sent',toWhomSent:'Sent to (optional)',toWhomSentPh:'e.g. Amma, Nanna',over:n=>`⚠️ ${n} spent more than the money sent`,senderOn:'✓ "Money sent" button is on for this phone',senderOff:'Show the "Money sent" button on this phone',senderSub:'Turn on only on the phone of the person who sends money',waRecv:'Money received',waBal:'Left',sentWord:'💰 Money sent',codeBad:'This code is not correct',noNet:'No internet – the code will be checked later',last:d=>`Last sent: ${d}`,photoLoading:'Loading photo…'}
 };
 const CATS=[
  ['cement','🏗️','సిమెంట్','Cement'],['steel','🔩','ఇనుము / స్టీల్','Steel'],['bricks','🧱','ఇటుకలు','Bricks'],
@@ -216,6 +229,10 @@ const CATS=[
  ['tiles','🔲','టైల్స్ / మార్బుల్','Tiles & marble'],['paint','🎨','పెయింట్','Paint'],['water','💧','నీళ్లు / బోరు','Water / borewell'],
  ['transport','🚚','రవాణా','Transport'],['papers','📄','పత్రాలు / అనుమతులు','Papers & permits'],['other','📦','ఇతరాలు','Other']];
 const CAT=Object.fromEntries(CATS.map(c=>[c[0],c]));
+const METHODS=[['upi','📱','UPI / ఫోన్‌పే','UPI'],['bank','🏦','బ్యాంక్','Bank transfer'],['cash','💵','నగదు','Cash'],['other','📦','ఇతర','Other']];
+const MET=Object.fromEntries(METHODS.map(c=>[c[0],c]));
+const metName=id=>(MET[id]||MET.other)[lang==='te'?2:3];
+const isSent=r=>r.kind==='sent';
 let lang='te'; try{lang=localStorage.getItem('kh-lang')||'te';}catch(e){}
 const t=k=>T[lang][k];
 const catName=id=>(CAT[id]||CAT.other)[lang==='te'?2:3];
@@ -258,7 +275,7 @@ async function sync(){
     const pend=local.filter(r=>r.sync!=='ok');
     for(let i=0;i<pend.length;i+=100){
       const chunk=pend.slice(i,i+100);
-      await rpc('kh_upsert',{p_code:code,p_rows:chunk.map(r=>({id:r.id,amount:r.amount,cat:r.cat,spent_on:r.date,paid_to:r.paidTo||'',note:r.note||'',
+      await rpc('kh_upsert',{p_code:code,p_rows:chunk.map(r=>({id:r.id,kind:r.kind==='sent'?'sent':'expense',amount:r.amount,cat:r.cat,spent_on:r.date,paid_to:r.paidTo||'',note:r.note||'',
         has_photo:!r.deleted&&!!(r.photo||r.hasPhoto),deleted:!!r.deleted,created_at:new Date(r.created||Date.now()).toISOString()}))});
       for(const r of chunk){
         if(r.deleted){ await delRow(r.id); continue; }
@@ -274,7 +291,7 @@ async function sync(){
       max=Math.max(max,Date.parse(g.updated_at)||0);
       const l=byId[g.id]; if(l&&l.sync!=='ok') continue;
       if(g.deleted){ if(l) await delRow(g.id); continue; }
-      await putRow({id:g.id,amount:Number(g.amount),cat:g.cat,date:g.spent_on,paidTo:g.paid_to||'',note:g.note||'',created:Date.parse(g.created_at)||Date.now(),
+      await putRow({id:g.id,kind:g.kind==='sent'?'sent':'expense',amount:Number(g.amount),cat:g.cat,date:g.spent_on,paidTo:g.paid_to||'',note:g.note||'',created:Date.parse(g.created_at)||Date.now(),
         hasPhoto:!!g.has_photo,photo:(g.has_photo&&l&&l.photo)?l.photo:null,photoSync:(g.has_photo&&l&&l.photo)?'ok':undefined,sync:'ok'});
     }
     if(max) ls.set('kh-since',new Date(max-10*60*1000).toISOString());   // 10-minute overlap so nothing is missed
@@ -304,7 +321,7 @@ async function setCode(c,from){
 }
 
 // ---------------- state ----------------
-let rows=[], filter=null, limit=20, editing=null, photoBlob=null, photoURL=null, photoDirty=false;
+let rows=[], filter=null, limit=20, editing=null, photoBlob=null, photoURL=null, photoDirty=false, formKind='expense', sender=ls.get('kh-sender')==='1';
 
 function applyLang(){
   document.documentElement.lang=lang;
@@ -313,6 +330,12 @@ function applyLang(){
   $('title').textContent=t('title'); $('langBtn').textContent=t('lang'); document.title=t('title');
   buildCatGrid(); render();
 }
+function buildMethodGrid(cur){
+  const g=$('methodGrid'); g.textContent='';
+  METHODS.forEach(([id,e])=>{const b=document.createElement('button'); b.type='button'; b.className='tile'; b.dataset.id=id; b.setAttribute('aria-pressed',String(id===cur));
+    const s=document.createElement('span'); s.className='e'; s.textContent=e; const n=document.createElement('span'); n.textContent=metName(id); b.append(s,n);
+    b.addEventListener('click',()=>{g.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');}); g.append(b);});
+}
 function buildCatGrid(){
   const g=$('catGrid'); const sel=g.querySelector('[aria-pressed="true"]'); const cur=sel?sel.dataset.id:null; g.textContent='';
   CATS.forEach(([id,e])=>{const b=document.createElement('button'); b.type='button'; b.className='tile'; b.dataset.id=id; b.setAttribute('aria-pressed',String(id===cur));
@@ -320,13 +343,22 @@ function buildCatGrid(){
     b.addEventListener('click',()=>{g.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); $('catErr').hidden=true;}); g.append(b);});
 }
 function render(){
-  const total=rows.reduce((a,r)=>a+r.amount,0); const ym=iso(new Date()).slice(0,7);
-  $('tTotal').textContent=rupee(total); $('tMonth').textContent=rupee(rows.filter(r=>r.date.slice(0,7)===ym).reduce((a,r)=>a+r.amount,0)); $('tCount').textContent=rows.length;
+  const exp=rows.filter(r=>!isSent(r)), sent=rows.filter(isSent);
+  const total=exp.reduce((a,r)=>a+r.amount,0), recv=sent.reduce((a,r)=>a+r.amount,0), bal=recv-total; const ym=iso(new Date()).slice(0,7);
+  $('tTotal').textContent=rupee(total); $('tRecv').textContent=rupee(recv); $('tMonth').textContent=rupee(exp.filter(r=>r.date.slice(0,7)===ym).reduce((a,r)=>a+r.amount,0)); $('tCount').textContent=exp.length;
+  if(sent.length){ $('tLbl').textContent=t('balance'); $('tBig').textContent=(bal<0?'−':'')+rupee(Math.abs(bal)); $('tBig').classList.toggle('neg',bal<0); $('tMoney').hidden=false;
+    $('tWarn').hidden=!(bal<0); if(bal<0) $('tWarn').textContent=t('over')(rupee(-bal)); }
+  else { $('tLbl').textContent=t('total'); $('tBig').textContent=rupee(total); $('tBig').classList.remove('neg'); $('tMoney').hidden=true; $('tWarn').hidden=true; }
+  $('sentBtn').hidden=!sender; $('senderTxt').textContent=sender?t('senderOn'):t('senderOff');
   // by category
-  const sums={}; rows.forEach(r=>sums[r.cat]=(sums[r.cat]||0)+r.amount);
+  const sums={}; exp.forEach(r=>sums[r.cat]=(sums[r.cat]||0)+r.amount);
   const order=Object.entries(sums).sort((a,b)=>b[1]-a[1]); const max=order.length?order[0][1]:1;
   const c=$('cats'); c.textContent='';
-  if(!order.length){const p=document.createElement('div'); p.className='empty'; p.textContent='—'; c.append(p);}
+  if(sent.length){ const b=document.createElement('button'); b.type='button'; b.className='crow sent';
+    const e=document.createElement('span'); e.className='e'; e.textContent='💰'; const mid=document.createElement('span'); const n=document.createElement('div'); n.className='n'; n.textContent=t('sentTitle');
+    const bar=document.createElement('div'); bar.className='bar'; bar.style.width='100%'; mid.append(n,bar); const val=document.createElement('span'); val.className='v'; val.textContent='+'+rupee(recv); b.append(e,mid,val);
+    b.addEventListener('click',()=>{filter='__sent'; limit=50; render(); $('listTitle').scrollIntoView({behavior:'smooth'});}); c.append(b); }
+  if(!order.length&&!sent.length){const p=document.createElement('div'); p.className='empty'; p.textContent='—'; c.append(p);}
   order.forEach(([id,v])=>{const b=document.createElement('button'); b.type='button'; b.className='crow';
     const e=document.createElement('span'); e.className='e'; e.textContent=(CAT[id]||CAT.other)[1];
     const mid=document.createElement('span'); const n=document.createElement('div'); n.className='n'; n.textContent=catName(id); const bar=document.createElement('div'); bar.className='bar'; bar.style.width=Math.max(4,v/max*100)+'%'; mid.append(n,bar);
@@ -335,15 +367,15 @@ function render(){
   // list
   const list=$('list'); list.textContent='';
   let shown=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
-  if(filter) shown=shown.filter(r=>r.cat===filter);
-  $('listTitle').textContent=filter?t('filterOf')(catName(filter)):t('recent'); $('filterBar').hidden=!filter;
+  if(filter==='__sent') shown=shown.filter(isSent); else if(filter) shown=shown.filter(r=>!isSent(r)&&r.cat===filter);
+  $('listTitle').textContent=filter==='__sent'?t('sentTitle'):(filter?t('filterOf')(catName(filter)):t('recent')); $('filterBar').hidden=!filter;
   if(!shown.length){const p=document.createElement('div'); p.className='empty'; p.textContent=filter?t('emptyCat'):t('empty'); list.append(p);}
-  shown.slice(0,limit).forEach(r=>{const b=document.createElement('button'); b.type='button'; b.className='item';
-    const e=document.createElement('span'); e.className='e'; e.textContent=(CAT[r.cat]||CAT.other)[1];
-    const mid=document.createElement('span'); const tt=document.createElement('div'); tt.className='t'; tt.textContent=catName(r.cat);
+  shown.slice(0,limit).forEach(r=>{const S=isSent(r); const b=document.createElement('button'); b.type='button'; b.className='item'+(S?' sent':'');
+    const e=document.createElement('span'); e.className='e'; e.textContent=S?'💰':(CAT[r.cat]||CAT.other)[1];
+    const mid=document.createElement('span'); const tt=document.createElement('div'); tt.className='t'; tt.textContent=S?`${t('sentTitle')} · ${metName(r.cat)}`:catName(r.cat);
     const m=document.createElement('div'); m.className='m'; m.textContent=[show(r.date),r.paidTo,r.note].filter(Boolean).join(' · ');
     mid.append(tt,m); if(r.photo||r.hasPhoto){const ph=document.createElement('div'); ph.className='ph'; ph.textContent=t('photo'); mid.append(ph);}
-    const v=document.createElement('span'); v.className='v'; v.textContent=rupee(r.amount); b.append(e,mid,v);
+    const v=document.createElement('span'); v.className='v'; v.textContent=(S?'+':'')+rupee(r.amount); b.append(e,mid,v);
     b.addEventListener('click',()=>openForm(r)); list.append(b);});
   $('moreBtn').hidden=shown.length<=limit;
 }
@@ -358,8 +390,11 @@ function setPhoto(blob){ if(photoURL){URL.revokeObjectURL(photoURL); photoURL=nu
   if(photoBlob){photoURL=URL.createObjectURL(photoBlob); $('photoPrev').src=photoURL; $('photoPrev').hidden=false; $('photoDel').hidden=false;} else {$('photoPrev').hidden=true; $('photoDel').hidden=true; $('photoPrev').removeAttribute('src');} }
 function setDate(d){ $('date').value=d; const td=iso(new Date()), y=new Date(); y.setDate(y.getDate()-1);
   $('dToday').setAttribute('aria-pressed',String(d===td)); $('dYest').setAttribute('aria-pressed',String(d===iso(y))); }
-function openForm(r){
-  editing=r||null; $('formTitle').textContent=r?t('editExp'):t('newExp');
+function openForm(r,kind){
+  editing=r||null; formKind=r?(r.kind||'expense'):(kind||'expense'); const S=formKind==='sent';
+  $('formTitle').textContent=S?(r?t('editSent'):t('newSent')):(r?t('editExp'):t('newExp'));
+  $('expPart').hidden=S; $('sentPart').hidden=!S; buildMethodGrid(S?(r?r.cat:'upi'):null);
+  $('paidLbl').textContent=S?t('toWhomSent'):t('toWhom'); $('paid').placeholder=S?t('toWhomSentPh'):t('toWhomPh');
   $('amt').value=r?String(r.amount):''; $('paid').value=r?r.paidTo||'':''; $('note').value=r?r.note||'':''; setDate(r?r.date:iso(new Date()));
   buildCatGrid(); if(r){const b=$('catGrid').querySelector(`[data-id="${r.cat}"]`); if(b) b.setAttribute('aria-pressed','true');}
   setPhoto(r?r.photo:null); photoDirty=false; $('delBtn').hidden=!r;
@@ -370,12 +405,12 @@ function openForm(r){
 function closeForm(){ $('form').hidden=true; $('addBtn').hidden=false; setPhoto(null); }
 async function save(){
   const amount=Number(String($('amt').value).replace(/[^0-9.]/g,''));
-  const sel=$('catGrid').querySelector('[aria-pressed="true"]');
+  const S=formKind==='sent'; const sel=(S?$('methodGrid'):$('catGrid')).querySelector('[aria-pressed="true"]')||(S?{dataset:{id:'other'}}:null);
   let ok=true; if(!(amount>0)){$('amtErr').hidden=false; ok=false;} if(!sel){$('catErr').hidden=false; ok=false;}
   if(!ok){ (amount>0?$('catGrid'):$('amt')).scrollIntoView({behavior:'smooth',block:'center'}); return; }
   const keepOld=!photoDirty&&editing;
   const r={id:editing?editing.id:(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),created:editing?editing.created:Date.now(),
-    amount:Math.round(amount*100)/100,cat:sel.dataset.id,date:$('date').value||iso(new Date()),paidTo:$('paid').value.trim(),note:$('note').value.trim(),
+    kind:S?'sent':'expense',amount:Math.round(amount*100)/100,cat:sel.dataset.id,date:$('date').value||iso(new Date()),paidTo:$('paid').value.trim(),note:$('note').value.trim(),
     photo:photoBlob||null,hasPhoto:!!photoBlob||!!(keepOld&&editing.hasPhoto),photoSync:photoBlob?(photoDirty?'pending':(editing&&editing.photoSync)||'ok'):undefined,sync:'pending'};
   await putRow(r); await persist(); await load(); history.back(); toast(t('saved')); sync();
 }
@@ -392,11 +427,13 @@ let tt=null; function toast(s){ const el=$('toast'); el.textContent=s; el.hidden
 
 // ---------------- sharing / backup ----------------
 function summary(){
-  const total=rows.reduce((a,r)=>a+r.amount,0); const sums={}; rows.forEach(r=>sums[r.cat]=(sums[r.cat]||0)+r.amount);
-  const lines=[t('waHead'),`${t('waTotal')}: ${rupee(total)} (${rows.length})`,''];
+  const exp=rows.filter(r=>!isSent(r)), sent=rows.filter(isSent);
+  const total=exp.reduce((a,r)=>a+r.amount,0), recv=sent.reduce((a,r)=>a+r.amount,0); const sums={}; exp.forEach(r=>sums[r.cat]=(sums[r.cat]||0)+r.amount);
+  const lines=[t('waHead')]; if(sent.length) lines.push(`💰 ${t('waRecv')}: ${rupee(recv)}`); lines.push(`🧾 ${t('waTotal')}: ${rupee(total)} (${exp.length})`);
+  if(sent.length) lines.push(`👛 ${t('waBal')}: ${recv-total<0?'−':''}${rupee(Math.abs(recv-total))}`); lines.push('');
   Object.entries(sums).sort((a,b)=>b[1]-a[1]).forEach(([id,v])=>lines.push(`${(CAT[id]||CAT.other)[1]} ${catName(id)}: ${rupee(v)}`));
   lines.push('',t('waRecent')+':');
-  rows.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created).slice(0,15).forEach(r=>lines.push(`${show(r.date)} · ${catName(r.cat)} · ${rupee(r.amount)}${r.paidTo?' · '+r.paidTo:''}${r.note?' · '+r.note:''}`));
+  rows.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created).slice(0,15).forEach(r=>lines.push(`${show(r.date)} · ${isSent(r)?t('sentWord')+' ('+metName(r.cat)+')':catName(r.cat)} · ${isSent(r)?'+':''}${rupee(r.amount)}${r.paidTo?' · '+r.paidTo:''}${r.note?' · '+r.note:''}`));
   return lines.join('\n');
 }
 function waNumber(){ return ($('waNum').value||'').replace(/\D/g,''); }
@@ -413,15 +450,15 @@ async function backup(){
 }
 async function csv(){
   const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
-  const lines=[['Date','Category','వర్గం','Amount (₹)','Paid to','Details','Bill photo'].map(q).join(',')];
-  rows.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(r=>lines.push([show(r.date),CAT[r.cat]?CAT[r.cat][3]:'Other',CAT[r.cat]?CAT[r.cat][2]:'ఇతరాలు',r.amount,r.paidTo,r.note,r.photo?'yes':''].map(q).join(',')));
+  const lines=[['Date','Type','Category / method','వర్గం','Amount (₹)','Paid to / sent to','Details','Photo'].map(q).join(',')];
+  rows.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(r=>{const S=isSent(r); lines.push([show(r.date),S?'Money sent':'Expense',S?(MET[r.cat]||MET.other)[3]:(CAT[r.cat]?CAT[r.cat][3]:'Other'),S?(MET[r.cat]||MET.other)[2]:(CAT[r.cat]?CAT[r.cat][2]:'ఇతరాలు'),S?r.amount:-r.amount,r.paidTo,r.note,(r.photo||r.hasPhoto)?'yes':''].map(q).join(','));});
   await shareFile(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}),`illu-kharchulu-${iso(new Date())}.csv`);
 }
 async function restore(file){
   try{ const j=JSON.parse(await file.text()); if(!j||j.app!=='mana-illu-kharchu'||!Array.isArray(j.rows)) throw 0;
     let n=0; for(const r of j.rows){ if(!r||!r.id||!(Number(r.amount)>0)) continue;
       const photo=(typeof r.photo==='string'&&r.photo.startsWith('data:image/'))?await (await fetch(r.photo)).blob():null;
-      await putRow({id:String(r.id),created:Number(r.created)||Date.now(),amount:Number(r.amount),cat:CAT[r.cat]?r.cat:'other',date:/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:iso(new Date()),paidTo:String(r.paidTo||''),note:String(r.note||''),photo,hasPhoto:!!photo,photoSync:photo?'pending':undefined,sync:'pending'}); n++; }
+      await putRow({id:String(r.id),kind:r.kind==='sent'?'sent':'expense',created:Number(r.created)||Date.now(),amount:Number(r.amount),cat:(r.kind==='sent'?MET[r.cat]:CAT[r.cat])?r.cat:'other',date:/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:iso(new Date()),paidTo:String(r.paidTo||''),note:String(r.note||''),photo,hasPhoto:!!photo,photoSync:photo?'pending':undefined,sync:'pending'}); n++; }
     await load(); toast(t('restored')(n)); sync();
   }catch(e){ toast(t('badFile')); }
 }
@@ -453,6 +490,9 @@ $('csvBtn').addEventListener('click',csv);
 $('restoreBtn').addEventListener('click',()=>$('restoreIn').click());
 $('restoreIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0]; if(f) restore(f); e.target.value='';});
 $('codeGo').addEventListener('click',()=>setCode($('codeIn').value));
+$('sentBtn').addEventListener('click',()=>openForm(null,'sent'));
+function setSender(v){ sender=!!v; ls.set('kh-sender',sender?'1':null); render(); }
+$('senderToggle').addEventListener('click',()=>setSender(!sender));
 $('codeSave').addEventListener('click',()=>setCode($('codeSet').value));
 $('syncNow').addEventListener('click',()=>sync());
 $('syncBar').addEventListener('click',()=>{ if(syncState==='nocode'||syncState==='badcode') $('codeIn').focus(); else sync(); });
@@ -468,7 +508,7 @@ $('installBtn').addEventListener('click',async()=>{ if(!deferred) return; deferr
 window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;});
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 
-(()=>{ const m=location.hash.match(/[#&]c=([A-Za-z0-9-]{8,60})/); if(m){ history.replaceState(null,'',location.pathname); setCode(m[1]); } })();
+(()=>{ const m=location.hash.match(/[#&]c=([A-Za-z0-9-]{8,60})/); if(/[#&]s=1/.test(location.hash)) setSender(true); if(m){ history.replaceState(null,'',location.pathname); setCode(m[1]); } })();
 applyLang(); load().then(()=>sync()).catch(()=>{ const l=$('list'); l.textContent=''; const p=document.createElement('div'); p.className='empty'; p.textContent='⚠️ Storage not available'; l.append(p); });
 })();
 </script>
